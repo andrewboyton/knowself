@@ -1,0 +1,52 @@
+name: Build and deploy
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+      VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+      VITE_APP_URL: https://app.knowself.co.uk
+      VITE_SITE_URL: https://knowself.co.uk
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+
+      # On main: publish each build to its own branch. Hostinger auto-deploys
+      # deploy-web to knowself.co.uk and deploy-app to app.knowself.co.uk.
+      - name: Publish deploy branches
+        if: github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for target in web app; do
+            dir="apps/$target/dist"
+            tmp=$(mktemp -d)
+            cp -R "$dir"/. "$tmp"/
+            cd "$tmp"
+            git init -q -b "deploy-$target"
+            git add -A
+            git commit -q -m "Deploy $target from ${GITHUB_SHA::7}"
+            git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" "deploy-$target"
+            cd "$GITHUB_WORKSPACE"
+          done

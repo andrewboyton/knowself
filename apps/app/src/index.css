@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .btn-primary {
+    @apply flex min-h-[48px] w-full items-center justify-center rounded-full bg-brand px-6 text-lg font-medium text-white transition hover:bg-brand-ink disabled:cursor-not-allowed disabled:bg-grey-mid;
+  }
+  .btn-secondary {
+    @apply flex min-h-[48px] w-full items-center justify-center rounded-full border-2 border-brand bg-white px-6 text-lg font-medium text-brand-ink transition hover:bg-brand hover:text-white;
+  }
+  .link {
+    @apply font-medium text-brand-ink underline-offset-4 hover:underline;
+  }
+  .field-label {
+    @apply mb-1 block text-sm text-ink-soft;
+  }
+  .field {
+    @apply min-h-[48px] w-full border-b border-grey-mid bg-transparent text-lg text-ink outline-none focus:border-brand;
+  }
+  .option {
+    @apply flex min-h-[calc(var(--a)*2.2)] w-full items-center justify-center border border-grey-mid bg-white px-a text-center text-lg transition;
+  }
+  .option[aria-checked="true"],
+  .option[aria-pressed="true"] {
+    @apply border-2 border-brand;
+  }
+}

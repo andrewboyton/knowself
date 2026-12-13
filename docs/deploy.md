@@ -1,0 +1,28 @@
+# Deploying knowself.co.uk and app.knowself.co.uk
+
+## Current state (13 December 2026)
+
+- **DNS** for knowself.co.uk is managed at Hostinger.
+- The live site was an old Lovable project (repo `andrewboyton/self`) served from **Netlify**: `@` A record `75.2.60.5` and `www` CNAME `knowself.netlify.app`.
+- The Hostinger website for knowself.co.uk (account `u773490563`) exists but its document root is empty.
+
+## One-time setup
+
+1. **Supabase**: create the `knowself` project (London, `eu-west-2`), run the migration and seed, then in Auth settings set the Site URL to `https://app.knowself.co.uk` and add it to the redirect URLs. Turn on email confirmations.
+2. **GitHub secrets** (repo → Settings → Secrets → Actions): `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (the publishable anon key only; never the service role key).
+3. **Hostinger**:
+   - Add the subdomain `app.knowself.co.uk` (or a separate website for it).
+   - Connect GitHub in hPanel once, then set auto-deploy (static) of `andrewboyton/knowself`:
+     - branch `deploy-web` → knowself.co.uk document root
+     - branch `deploy-app` → app.knowself.co.uk document root
+4. **DNS switch** (this takes the old Netlify site offline):
+   - Replace the `@` A record `75.2.60.5` with the Hostinger website IP.
+   - Replace the `www` CNAME `knowself.netlify.app` with `knowself.co.uk` (or Hostinger's value).
+   - Add `app` pointing at Hostinger (A record or CNAME as hPanel shows).
+   - Keep the Google site-verification TXT record.
+   - Hostinger issues SSL certificates automatically once DNS resolves.
+5. Optional clean-up afterwards: remove the custom domain from the Netlify site and archive `andrewboyton/self`.
+
+## Every release
+
+Merge to `main`. The workflow builds both apps and force-pushes the output to `deploy-web` and `deploy-app`; Hostinger pulls them automatically. `.htaccess` in each build handles HTTPS, single-page routing and security headers.

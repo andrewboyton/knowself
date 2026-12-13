@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+@layer components {
+  .section {
+    @apply px-6 py-20 md:py-28;
+  }
+  .container-narrow {
+    @apply mx-auto max-w-5xl;
+  }
+  .eyebrow {
+    @apply text-sm font-medium uppercase tracking-[0.18em] text-brand-ink;
+  }
+  .btn-primary {
+    @apply inline-flex min-h-[48px] items-center justify-center rounded-full bg-brand px-7 text-lg font-medium text-white transition hover:bg-brand-ink;
+  }
+  .btn-outline {
+    @apply inline-flex min-h-[48px] items-center justify-center rounded-full border-2 border-brand px-7 text-lg font-medium text-brand-ink transition hover:bg-brand hover:text-white;
+  }
+}
