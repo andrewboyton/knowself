@@ -1,5 +1,8 @@
 # Hostinger (Apache/LiteSpeed): serve the single-page app and force HTTPS
-Options -MultiViews
+Options -MultiViews -Indexes
+
+# Never serve Git metadata (Hostinger deploys by git clone)
+RedirectMatch 404 /\.git
 RewriteEngine On
 RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
