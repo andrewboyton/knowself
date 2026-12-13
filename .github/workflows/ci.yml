@@ -39,14 +39,25 @@ jobs:
           set -euo pipefail
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          remote="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git"
           for target in web app; do
-            dir="apps/$target/dist"
+            branch="deploy-$target"
             tmp=$(mktemp -d)
-            cp -R "$dir"/. "$tmp"/
+            # Commit on top of the existing branch so Hostinger can fast-forward (never force-push).
+            if git ls-remote --exit-code --heads "$remote" "$branch" >/dev/null; then
+              git clone -q --depth 1 --branch "$branch" "$remote" "$tmp"
+            else
+              git init -q -b "$branch" "$tmp"
+            fi
+            find "$tmp" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+            cp -R "apps/$target/dist"/. "$tmp"/
             cd "$tmp"
-            git init -q -b "deploy-$target"
             git add -A
-            git commit -q -m "Deploy $target from ${GITHUB_SHA::7}"
-            git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" "deploy-$target"
+            if git diff --cached --quiet; then
+              echo "No changes for $branch"
+            else
+              git commit -q -m "Deploy $target from ${GITHUB_SHA::7}"
+              git push "$remote" "HEAD:$branch"
+            fi
             cd "$GITHUB_WORKSPACE"
           done
