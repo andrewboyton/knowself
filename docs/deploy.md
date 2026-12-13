@@ -9,7 +9,7 @@
 ## One-time setup
 
 1. **Supabase**: create the `knowself` project (London, `eu-west-2`), run the migration and seed, then in Auth settings set the Site URL to `https://app.knowself.co.uk` and add it to the redirect URLs. Turn on email confirmations.
-2. **GitHub secrets** (repo → Settings → Secrets → Actions): `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (the publishable anon key only; never the service role key).
+2. **Supabase settings for the build** live in `apps/*/.env.production` (project `pkyiqglglcdelpoiulfl`, London). Only the publishable key goes there; never the service role key.
 3. **Hostinger**:
    - Add the subdomain `app.knowself.co.uk` (or a separate website for it).
    - Connect GitHub in hPanel once, then set auto-deploy (static) of `andrewboyton/knowself`:

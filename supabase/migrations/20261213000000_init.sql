@@ -205,7 +205,9 @@ create policy "interest: anyone can register" on public.interest_signups for ins
 
 -- updated_at helper
 create or replace function public.touch_updated_at()
-returns trigger language plpgsql as $$
+returns trigger language plpgsql
+set search_path = public
+as $$
 begin
   new.updated_at = now();
   return new;
