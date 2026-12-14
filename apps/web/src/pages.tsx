@@ -201,7 +201,11 @@ export function AboutPage() {
           <ul className="mt-12 grid gap-12 md:grid-cols-3">
             {TEAM.map((t) => (
               <li key={t.name} className="md:border-l md:border-dashed md:border-grey-mid md:pl-8 first:md:border-0 first:md:pl-0">
-                <div className="aspect-square w-40 bg-grey-light" aria-hidden="true" />
+                {t.photo ? (
+                  <img src={t.photo} alt={`${t.name}, black and white portrait`} width={640} height={640} className="h-40 w-40 rounded-full object-cover" loading="lazy" />
+                ) : (
+                  <div className="h-40 w-40 rounded-full bg-grey-light" aria-hidden="true" />
+                )}
                 <p className="mt-5 text-[15px] font-medium text-brand-ink">{t.role}</p>
                 <p className="text-[18px] font-medium">{t.name}</p>
                 <p className="mt-3 text-[15px] font-light">{t.title}</p>

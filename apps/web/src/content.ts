@@ -295,7 +295,7 @@ export const FEEDBACK: { parts: [string, string, string]; who: string }[] = [
 
 // Slide 22
 export const TEAM_PENDING = "Confirm who is still involved and update bios (deck is 2019).";
-export const TEAM = [
+export const TEAM: { role: string; name: string; title: string; photo?: string; bio: string[] }[] = [
   {
     role: "IT / Psychology",
     name: "Andrew Boyton",
@@ -306,11 +306,13 @@ export const TEAM = [
     ],
   },
   {
-    role: "Marketing",
-    name: "Lisa Taylor",
-    title: "Digital Marketing Strategy & Brand Development",
+    role: "Co-Founder",
+    name: "Agnieszka Holda",
+    title: "Engineering leadership, HMI and user-centred product development",
+    photo: "/team-aga-holda.jpg",
     bio: [
-      "Lisa has almost 20 years of experience in marketing including 11 years specialising in Digital Marketing. This includes working at a global level with large FMCG brands such as NIVEA and Simple, through to supporting niche start-up brands and small local businesses.",
+      "Aga is an engineering leader who builds products around the people who use them. Over the past decade she has led the development of HMI, switchgear and interior control systems at Airbus Defence and Space, ALPS ALPINE, Aston Martin and McLaren Automotive, taking products from concept through to production.",
+      "She brings rigour to system architecture, hardware and software integration and supplier management, with a designer’s eye for how things feel to use. Aga studied at Warsaw University of Technology.",
     ],
   },
   {
