@@ -297,9 +297,10 @@ export const FEEDBACK: { parts: [string, string, string]; who: string }[] = [
 export const TEAM_PENDING = "Confirm who is still involved and update bios (deck is 2019).";
 export const TEAM: { role: string; name: string; title: string; photo?: string; bio: string[] }[] = [
   {
-    role: "IT / Psychology",
+    role: "Founder",
     name: "Andrew Boyton",
     title: "Relational psychology, human factors and innovation",
+    photo: "/team-andrew-boyton.jpg",
     bio: [
       "Andrew uses his drive, passion and skill to deliver transformation in complex and challenging environments. His approach is shaped by 25+ years leading global teams in technology and consulting and 10+ years working within wellbeing and mental health.",
       "Delivering success in diverse markets including Barclays, Accenture, HP, NHS and National Grid. Andrew is familiar with contrasting cultures and working practices that cloak systemic harm to organisations and individuals.",
