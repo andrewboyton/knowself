@@ -26,3 +26,10 @@
 ## Every release
 
 Merge to `main`. The workflow builds both apps and force-pushes the output to `deploy-web` and `deploy-app`; Hostinger pulls them automatically. `.htaccess` in each build handles HTTPS, single-page routing and security headers.
+
+## Website content awaiting review
+
+`apps/web/src/content.ts` holds all knowself.co.uk copy, taken word for word from DRAFT_Self_pitch_v23 (edits are marked `EDIT`).
+Items with a `pending` reason (2016–2019 statistics, the "vitamin for depression" claim, testimonials, team bios, phone numbers,
+the data/anonymity promises, EnSure/EnVest copy) are hidden on the live site. To preview them with a "Pending review" label,
+build with `VITE_SHOW_PENDING=true`. When an item is cleared, delete its `pending` field.

@@ -6,20 +6,33 @@ html {
   scroll-behavior: smooth;
 }
 
+/* The deck's typeface: Helvetica Neue, Light for body and Medium for headings. */
+body {
+  font-family: "Helvetica Neue", Helvetica, Inter, Arial, sans-serif;
+  font-weight: 300;
+  line-height: 1.5;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+}
+
 @layer components {
-  .section {
-    @apply px-6 py-20 md:py-28;
+  /* Deck margins: content starts 36pt in on an 842pt slide = 4.3% of width. */
+  .deck-x {
+    padding-inline: clamp(20px, 4.3vw, 64px);
   }
-  .container-narrow {
-    @apply mx-auto max-w-5xl;
-  }
-  .eyebrow {
-    @apply text-sm font-medium uppercase tracking-[0.18em] text-brand-ink;
+  .deck-y {
+    @apply py-16 md:py-24 xl:py-32;
   }
   .btn-primary {
-    @apply inline-flex min-h-[48px] items-center justify-center rounded-full bg-brand px-7 text-lg font-medium text-white transition hover:bg-brand-ink;
+    @apply inline-flex min-h-[48px] items-center justify-center rounded-full bg-brand px-8 text-lg font-medium text-white transition hover:bg-brand-ink;
   }
   .btn-outline {
     @apply inline-flex min-h-[48px] items-center justify-center rounded-full border-2 border-brand px-7 text-lg font-medium text-brand-ink transition hover:bg-brand hover:text-white;
+  }
+  .link {
+    @apply text-brand-ink underline-offset-4 hover:underline;
   }
 }

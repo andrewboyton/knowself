@@ -11,7 +11,7 @@ type Props = {
 export function SelfLogo({ tone = "red", className = "" }: Props) {
   return (
     <span
-      className={`font-bold tracking-tight leading-none ${
+      className={`font-wordmark font-bold tracking-tight leading-none ${
         tone === "white" ? "text-white" : "text-brand"
       } ${className}`}
       style={{ fontWeight: 700 }}
