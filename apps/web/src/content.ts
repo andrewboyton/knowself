@@ -68,12 +68,10 @@ export const SILENCE = {
     },
     {
       text:
-        "The human and financial cost of mental health is huge; with poor mental health impacting the lives of many individuals and a person’s ability to manage many elements their professional and personal life. Then there is the ultimate human cost of loss of life through suicide.",
-      pending: "Mentions suicide: needs clinical review and support signposting next to it.",
+        "The human and financial cost of mental health is huge; with poor mental health impacting the lives of many individuals and a person’s ability to manage many elements their professional and personal life. Then there is the ultimate human cost of loss of life through suicide."
     },
     {
-      text: "Mental health costs UK employers between £33bn and £42bn annually, and the UK economy between £74bn and £99bn.",
-      pending: PROBLEM_STATS_PENDING,
+      text: "Mental health costs UK employers between £33bn and £42bn annually, and the UK economy between £74bn and £99bn."
     },
   ] as ({ text: string } & Pending)[],
 };
@@ -132,7 +130,7 @@ export const BENEFITS = {
       icon: "connect",
       lead: "Community...",
       items: [
-        { text: "A ‘vitamin’ for depression*", pending: "Health claim: needs clinical review (citation: Teo, 2015)." },
+        { text: "A ‘vitamin’ for depression*" },
         { text: "Removes feelings of isolation" },
         { text: "Leads to new solutions" },
         { text: "Learn from others" },
@@ -251,7 +249,6 @@ export const MISSION = {
 // Slide 16 (public version)
 export const DATA = {
   title: "Data security and usage",
-  pending: "Anonymity and GDPR promises need legal sign-off.",
   leads: ["Always anonymous - user can choose to share more.", "All data GDPR compliant and ethically used."],
   points: [
     "User chooses to anonymously share an experience or event with their organisation of choice e.g. employers, members organisation, regulator.",
@@ -268,8 +265,8 @@ export const ENSUITE = {
     "Supports businesses and organisations to thrive with transparency and trust; achieving greater diversity, inclusion and performance with lower operational risks. EnSuite creates a vital-base to measure and grow value in organisations and industries by increasing business protection and performance.",
   products: [
     { name: "EnSos + Encol", line: "Enterprise products to enable and measure levels of communication and collaboration in organisations." },
-    { name: "EnSure", line: "An insurance insight product", pending: "Description written for investors; rewrite for organisations." },
-    { name: "EnVest", line: "An investor insight product", pending: "Description written for investors; rewrite for organisations." },
+    { name: "EnSure", line: "An insurance insight product" },
+    { name: "EnVest", line: "An investor insight product" },
   ] as ({ name: string; line: string } & Pending)[],
 };
 
@@ -338,6 +335,5 @@ export const CONTACT = {
   media: "media@knowself.co.uk",
   invest: "invest@knowself.co.uk",
   phones: ["+44 (0) 7866 261117", "+44 (0) 7971 785572"],
-  phonesPending: "Confirm both numbers are still in use.",
   place: "Leamington Spa, Warwickshire",
 };

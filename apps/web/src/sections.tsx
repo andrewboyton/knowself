@@ -3,19 +3,17 @@ import { Link } from "react-router-dom";
 import { SelfLogo } from "@knowself/ui";
 import { PhoneMock } from "./PhoneMock";
 import { RegisterInterest } from "./RegisterInterest";
-import { Band, Chevron, Gate, Icon, Phone, SlideMark, SHOW_PENDING } from "./components";
+import { Band, Chevron, Gate, Icon, Phone, SlideMark } from "./components";
 import {
   AUDIENCE,
   BENEFITS,
   CHALLENGE,
   DATA,
   FEEDBACK,
-  FEEDBACK_PENDING,
-  HERO,
+    HERO,
   MISSION,
   PILLARS,
   PROBLEM,
-  PROBLEM_STATS_PENDING,
   REGISTER,
   SILENCE,
   SOLUTION,
@@ -49,7 +47,7 @@ export function Hero() {
 /* Slide 2 */
 export function Problem({ asPage = false }: { asPage?: boolean }) {
   const stats = (
-    <Gate pending={PROBLEM_STATS_PENDING}>
+    <Gate>
       <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:max-w-[720px]">
         {PROBLEM.cards.map((c) => (
           <li key={c.big} className="rounded-xl bg-night-card p-6 md:p-8">
@@ -64,8 +62,6 @@ export function Problem({ asPage = false }: { asPage?: boolean }) {
       <p className="mt-6 text-sm font-light italic text-[#939598]">{PROBLEM.footnote}</p>
     </Gate>
   );
-  // Every card is a statistic, so the whole band waits for refreshed sources.
-  if (!SHOW_PENDING) return null;
   return (
     <Band id="problem" tone="night" title={asPage ? undefined : PROBLEM.label} className="relative">
       {asPage && <h2 className="text-[22px] font-medium md:text-[28px]">{PROBLEM.label}</h2>}
@@ -90,14 +86,14 @@ export function Challenge() {
               <Chevron className="mt-2 text-brand" />
               <div>
                 <p className="text-[20px] font-medium md:text-[22px]">{i.title}</p>
-                <Gate pending={PROBLEM_STATS_PENDING}>
+                <Gate>
                   <p className="mt-1 text-[17px] font-light text-[#ff7f90]">{i.stat}</p>
                 </Gate>
               </div>
             </li>
           ))}
         </ul>
-        <Gate pending={PROBLEM_STATS_PENDING}>
+        <Gate>
           <div className="mt-12 inline-flex max-w-md items-center gap-6 rounded-xl border border-dashed border-white/30 p-6">
             <span className="grid h-24 w-24 shrink-0 place-items-center rounded-2xl bg-white text-[34px] font-bold text-night">
               {CHALLENGE.badge.big}
@@ -400,7 +396,7 @@ export function Mission() {
 /* Slide 16 (public version) */
 export function DataPromise({ showLink = true }: { showLink?: boolean }) {
   return (
-    <Gate pending={DATA.pending}>
+    <Gate>
       <Band id="data" title={DATA.title} className="relative">
         <div className="mt-10 grid gap-12 md:grid-cols-[1.1fr_1fr] md:items-center">
           <div>
@@ -486,7 +482,7 @@ export function Usps({ title = "Why Self is different" }: { title?: string }) {
 /* Slide 26 */
 export function Feedback() {
   return (
-    <Gate pending={FEEDBACK_PENDING}>
+    <Gate>
       <Band id="feedback" tone="sky" title="Feedback" className="relative">
         <ul className="mt-12 grid gap-x-14 gap-y-10 md:grid-cols-2">
           {FEEDBACK.map((f) => (

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Band, Chevron, Gate, Icon, PageHero, Phone, APP_URL, SHOW_PENDING } from "./components";
+import { Band, Chevron, Gate, Icon, PageHero, Phone, APP_URL } from "./components";
 import { RegisterInterest } from "./RegisterInterest";
 import {
   Audience,
@@ -18,7 +18,7 @@ import {
   Solution,
   Usps,
 } from "./sections";
-import { BENEFITS, COMMUNITIES, CONTACT, DATA, ENSUITE, PILLARS, REGISTER, SECTORS, SOLUTION, TEAM, TEAM_PENDING } from "./content";
+import { BENEFITS, COMMUNITIES, CONTACT, DATA, ENSUITE, PILLARS, REGISTER, SECTORS, SOLUTION, TEAM } from "./content";
 
 /* Home: deck order, slides 1 → 27 */
 export function HomePage() {
@@ -177,25 +177,16 @@ export function PrivacyDataPage() {
     <>
       <PageHero label="Privacy & data" title={DATA.title} />
       <DataPromise showLink={false} />
-      <Gate pending={DATA.pending}>
+      <Gate>
         <Band tone="grey">
           <p className="max-w-3xl text-[17px] font-light">
-            This page explains how Self treats your data in plain English. It is not our privacy policy, which will be published before launch.
-          </p>
-        </Band>
-      </Gate>
-      {/* Live site: until legal review, show only the principle the app itself states at sign-up. */}
-      {!SHOW_PENDING && (
-        <Band>
-          <p className="max-w-3xl text-[22px] font-light leading-snug md:text-[28px]">You choose what you share.</p>
-          <p className="mt-4 max-w-2xl text-[17px] font-light text-grey-text">
-            Our full privacy information will be published here before launch. Questions in the meantime:{" "}
+            This page explains how Self treats your data in plain English. It is not our privacy policy, which will be published before launch. Questions:{" "}
             <a className="link" href={`mailto:${CONTACT.email}`}>
               {CONTACT.email}
             </a>
           </p>
         </Band>
-      )}
+      </Gate>
     </>
   );
 }
@@ -205,7 +196,7 @@ export function AboutPage() {
     <>
       <PageHero label="About" title="We help people learn, share and make healthy decisions." />
       <Mission />
-      <Gate pending={TEAM_PENDING}>
+      <Gate>
         <Band title="The Core Team">
           <ul className="mt-12 grid gap-12 md:grid-cols-3">
             {TEAM.map((t) => (
@@ -274,7 +265,7 @@ export function ContactPage() {
                 {CONTACT.email}
               </a>
             </p>
-            <Gate pending={CONTACT.phonesPending}>
+            <Gate>
               {CONTACT.phones.map((p) => (
                 <p key={p} className="mt-2 text-[18px] font-light">
                   {p}

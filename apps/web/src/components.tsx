@@ -133,7 +133,7 @@ function Footer() {
               {CONTACT.email}
             </a>
           </p>
-          <Gate pending={CONTACT.phonesPending}>
+          <Gate>
             {CONTACT.phones.map((p) => (
               <p key={p} className="font-light">
                 <a className="link" href={`tel:${p.replace(/[^+\d]/g, "").replace("+440", "+44")}`}>

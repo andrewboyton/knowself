@@ -30,6 +30,7 @@ Merge to `main`. The workflow builds both apps and force-pushes the output to `d
 ## Website content awaiting review
 
 `apps/web/src/content.ts` holds all knowself.co.uk copy, taken word for word from DRAFT_Self_pitch_v23 (edits are marked `EDIT`).
-Items with a `pending` reason (2016–2019 statistics, the "vitamin for depression" claim, testimonials, team bios, phone numbers,
-the data/anonymity promises, EnSure/EnVest copy) are hidden on the live site. To preview them with a "Pending review" label,
+On 14 December 2026 Drew approved publishing all previously held items (2016–2019 statistics, the "vitamin for depression" claim,
+testimonials, team bios, phone numbers, the data/anonymity promises, EnSure/EnVest copy). Any new item given a `pending` reason is
+hidden on the live site. To preview them with a "Pending review" label,
 build with `VITE_SHOW_PENDING=true`. When an item is cleared, delete its `pending` field.
