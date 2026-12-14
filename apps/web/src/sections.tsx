@@ -18,6 +18,8 @@ import {
   SILENCE,
   SOLUTION,
   USPS,
+  ROADMAP,
+  HISTORY,
 } from "./content";
 
 /* Slide 1 + slide 5 phone */
@@ -46,66 +48,70 @@ export function Hero() {
 
 /* Slide 2 */
 export function Problem({ asPage = false }: { asPage?: boolean }) {
-  const stats = (
-    <Gate>
-      <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:max-w-[720px]">
-        {PROBLEM.cards.map((c) => (
-          <li key={c.big} className="rounded-xl bg-night-card p-6 md:p-8">
-            <p className="text-[44px] font-medium leading-none text-brand md:text-[60px]">{c.big}</p>
-            <p className="mt-3 text-[17px] font-light leading-snug text-[#939598]">
-              {c.lead} <span className="text-white">{c.em}</span> {c.tail}
-            </p>
-            <p className="mt-4 text-xs italic text-[#939598]">{c.source}</p>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-6 text-sm font-light italic text-[#939598]">{PROBLEM.footnote}</p>
-    </Gate>
-  );
   return (
-    <Band id="problem" tone="night" title={asPage ? undefined : PROBLEM.label} className="relative">
-      {asPage && <h2 className="text-[22px] font-medium md:text-[28px]">{PROBLEM.label}</h2>}
-      {stats}
+    <section id="problem" className="relative overflow-hidden bg-night text-white" aria-labelledby="problem-title">
+      {/* Slide 2: portraits at the left and right edges */}
+      <img src="/deck/problem-left.jpg" alt="" aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 hidden h-[78%] w-auto object-contain xl:block" />
+      <img src="/deck/problem-right.jpg" alt="" aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 hidden h-[78%] w-auto object-contain xl:block" />
+      <div className="deck-x deck-y relative">
+        <div className="mx-auto max-w-[1312px]">
+          <h2 id="problem-title" className={`font-medium leading-tight ${asPage ? "text-[22px] md:text-[28px]" : "text-[22px] md:text-[28px]"}`}>
+            {PROBLEM.label}
+          </h2>
+          <ul className="mx-auto mt-10 grid max-w-[640px] gap-4 sm:grid-cols-2">
+            {PROBLEM.cards.map((c) => (
+              <li key={c.big} className="rounded-xl bg-night-card/95 p-6 md:p-7">
+                <p className="text-[44px] font-medium leading-none text-brand md:text-[56px]">{c.big}</p>
+                <p className="mt-3 text-[17px] font-light leading-snug text-[#939598]">
+                  {c.lead} <span className="text-white">{c.em}</span> {c.tail}
+                </p>
+                <p className="mt-4 text-xs italic text-[#939598]">{c.source}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mx-auto mt-6 max-w-[640px] text-sm font-light italic text-[#939598]">{PROBLEM.footnote}</p>
+        </div>
+      </div>
       <SlideMark tone="white" />
-    </Band>
+    </section>
   );
 }
 
 /* Slide 3 */
 export function Challenge() {
   return (
-    <section className="deck-x deck-y relative bg-gradient-to-r from-night via-[#2a2e35] to-[#5c5f65] text-white">
-      <div className="mx-auto max-w-[1312px]">
-        <p className="max-w-2xl text-[22px] font-light leading-snug md:text-[30px]">
-          {CHALLENGE.leadStart}
-          <span className="font-medium">{CHALLENGE.leadEm}</span>
-        </p>
-        <ul className="mt-10 grid max-w-2xl gap-7">
-          {CHALLENGE.items.map((i) => (
-            <li key={i.title} className="flex gap-4">
-              <Chevron className="mt-2 text-brand" />
-              <div>
-                <p className="text-[20px] font-medium md:text-[22px]">{i.title}</p>
-                <Gate>
+    <section className="relative overflow-hidden bg-night text-white">
+      {/* Slide 3: full-bleed photo, text over the dark left side */}
+      <img src="/deck/challenge.jpg" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-[70%_center]" />
+      <div className="absolute inset-0 bg-gradient-to-r from-night/95 via-night/80 to-night/10 md:via-night/60" aria-hidden="true" />
+      <div className="deck-x deck-y relative">
+        <div className="mx-auto max-w-[1312px]">
+          <p className="max-w-2xl text-[22px] font-light leading-snug md:text-[30px]">
+            {CHALLENGE.leadStart}
+            <span className="font-medium">{CHALLENGE.leadEm}</span>
+          </p>
+          <ul className="mt-10 grid max-w-xl gap-7">
+            {CHALLENGE.items.map((i) => (
+              <li key={i.title} className="flex gap-4">
+                <Chevron className="mt-2 text-brand" />
+                <div>
+                  <p className="text-[20px] font-medium md:text-[22px]">{i.title}</p>
                   <p className="mt-1 text-[17px] font-light text-[#ff7f90]">{i.stat}</p>
-                </Gate>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <Gate>
-          <div className="mt-12 inline-flex max-w-md items-center gap-6 rounded-xl border border-dashed border-white/30 p-6">
-            <span className="grid h-24 w-24 shrink-0 place-items-center rounded-2xl bg-white text-[34px] font-bold text-night">
-              {CHALLENGE.badge.big}
-            </span>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-12 inline-flex max-w-md items-center gap-5">
+            <img src="/deck/icon-mind.png" alt="" aria-hidden="true" className="h-28 w-auto shrink-0" />
             <span>
-              <span className="block text-[22px] font-medium leading-tight text-brand">{CHALLENGE.badge.title}</span>
+              <span className="block text-[48px] font-bold leading-none">{CHALLENGE.badge.big}</span>
+              <span className="mt-1 block text-[22px] font-medium leading-tight text-brand">{CHALLENGE.badge.title}</span>
               <span className="block text-[15px] font-light text-white/90">{CHALLENGE.badge.body}</span>
-              <span className="mt-2 block text-xs italic text-[#939598]">{CHALLENGE.badge.source}</span>
+              <span className="mt-2 block text-xs italic text-[#b5b6b8]">{CHALLENGE.badge.source}</span>
             </span>
           </div>
-          <p className="mt-8 text-xs font-light text-[#939598]">{CHALLENGE.sources}</p>
-        </Gate>
+          <p className="mt-8 text-xs font-light text-[#b5b6b8]">{CHALLENGE.sources}</p>
+        </div>
       </div>
       <SlideMark />
     </section>
@@ -115,19 +121,29 @@ export function Challenge() {
 /* Slide 4 */
 export function Silence() {
   return (
-    <Band id="silence" tone="night" title={SILENCE.title} className="relative">
-      <ul className="mt-10 grid max-w-3xl gap-7">
-        {SILENCE.paragraphs.map((p) => (
-          <Gate key={p.text.slice(0, 20)} pending={p.pending}>
-            <li className="flex gap-5">
-              <Chevron className="mt-1.5 text-white" />
-              <p className="text-[17px] font-light leading-relaxed md:text-[18px]">{p.text}</p>
-            </li>
-          </Gate>
-        ))}
-      </ul>
+    <section id="silence" className="relative overflow-hidden bg-night text-white" aria-labelledby="silence-title">
+      {/* Slide 4: crowd photo behind the text */}
+      <img src="/deck/silence-crowd.jpg" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-50" />
+      <div className="absolute inset-0 bg-gradient-to-b from-night/70 via-night/75 to-night/90" aria-hidden="true" />
+      <div className="deck-x deck-y relative">
+        <div className="mx-auto max-w-[1312px]">
+          <h2 id="silence-title" className="text-[22px] font-medium md:text-[28px]">
+            {SILENCE.title}
+          </h2>
+          <ul className="mt-10 grid max-w-3xl gap-7">
+            {SILENCE.paragraphs.map((p) => (
+              <Gate key={p.text.slice(0, 20)} pending={p.pending}>
+                <li className="flex gap-5">
+                  <Chevron className="mt-1.5 text-white" />
+                  <p className="text-[17px] font-light leading-relaxed md:text-[18px]">{p.text}</p>
+                </li>
+              </Gate>
+            ))}
+          </ul>
+        </div>
+      </div>
       <SlideMark tone="white" />
-    </Band>
+    </section>
   );
 }
 
@@ -139,7 +155,7 @@ export function Solution() {
         <h2 className="text-[22px] font-medium md:text-[28px]">{SOLUTION.label}</h2>
         <div className="mt-10 grid items-center gap-14 md:grid-cols-[1fr_1.35fr]">
           <div className="order-2 md:order-1">
-            <PhoneMock />
+            <Phone src="/deck/screen-solution.jpg" alt="The Self home screen: Self Health with events, highlights and a score of 85, your apps and news." />
           </div>
           <div className="order-1 md:order-2">
             <SelfLogo tone="white" className="text-[56px] md:text-[72px]" />
@@ -320,48 +336,54 @@ function MockNav() {
 
 /* Slide 12 */
 export function Audience() {
-  const row = (m: typeof AUDIENCE.surviving, strong: boolean) => (
-    <div className="grid items-center gap-6 md:grid-cols-[200px_1fr]">
-      <div className="mx-auto grid h-44 w-44 place-items-center rounded-full border-2 border-brand/70 p-6 text-center">
-        <div>
-          <p className="text-[18px] font-medium">{m.title}</p>
-          <p className="mt-2 text-[12px] font-light leading-snug text-caption">{m.body}</p>
-        </div>
-      </div>
-      <ul className="grid gap-4 sm:grid-cols-3">
-        {m.quotes.map((q) => (
-          <li
-            key={q}
-            className={`relative rounded-lg border border-grey-mid bg-white px-5 py-4 text-center ${strong ? "text-[17px] font-medium text-brand-ink" : "text-[15px] font-light text-ink"}`}
-          >
-            {q}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
+  // Slide 12: columns are the life stages; Surviving on the top row, Thriving below, each with its photo.
+  const rows = [
+    { m: AUDIENCE.surviving, photos: ["/deck/audience-1.jpg", "/deck/audience-2.jpg", "/deck/audience-3.jpg"], strong: true },
+    { m: AUDIENCE.thriving, photos: ["/deck/audience-4.jpg", "/deck/audience-6.jpg", "/deck/audience-5.jpg"], strong: false },
+  ];
   return (
     <>
       <section className="deck-x deck-y bg-grey-light">
         <div className="mx-auto max-w-[1312px]">
           <h2 className="text-[22px] font-medium md:text-[28px]">{AUDIENCE.title}</h2>
-          <ol className="mt-10 grid gap-8 md:grid-cols-[auto_1fr_1fr_1fr] md:items-start">
-            <li className="flex items-center gap-3 text-[16px] font-medium text-brand-ink" aria-hidden="true">
+          <div className="mt-10 grid gap-6 md:grid-cols-[200px_1fr_1fr_1fr] md:items-start">
+            <p className="hidden items-center gap-3 text-[16px] font-medium text-brand-ink md:flex" aria-hidden="true">
               {AUDIENCE.stagesLabel} <Chevron className="text-brand" />
-            </li>
+            </p>
             {AUDIENCE.stages.map((s) => (
-              <li key={s.title}>
+              <div key={s.title} className="hidden md:block">
                 <p className="text-[18px] font-medium">{s.title}</p>
                 <p className="mt-1 text-[15px] font-light text-grey-text">{s.body}</p>
-              </li>
+              </div>
             ))}
-          </ol>
+          </div>
         </div>
       </section>
       <section className="deck-x deck-y relative bg-white">
-        <div className="mx-auto grid max-w-[1312px] gap-14">
-          {row(AUDIENCE.surviving, true)}
-          {row(AUDIENCE.thriving, false)}
+        <div className="mx-auto grid max-w-[1312px] gap-16">
+          {rows.map(({ m, photos, strong }) => (
+            <div key={m.title} className="grid gap-8 md:grid-cols-[200px_1fr_1fr_1fr] md:items-center">
+              <div className="mx-auto grid h-44 w-44 place-items-center rounded-full border-2 border-brand/70 p-6 text-center md:mx-0">
+                <div>
+                  <p className="text-[18px] font-medium">{m.title}</p>
+                  <p className="mt-2 text-[12px] font-light leading-snug text-caption">{m.body}</p>
+                </div>
+              </div>
+              {m.quotes.map((q, i) => (
+                <figure key={q} className="flex items-center gap-4 md:flex-col md:text-center">
+                  <img src={photos[i]} alt="" aria-hidden="true" width={240} height={240} loading="lazy" className="h-24 w-24 shrink-0 rounded-full object-cover md:h-36 md:w-36" />
+                  <figcaption>
+                    <span className="block text-[13px] font-medium text-caption md:hidden">{AUDIENCE.stages[i].title}</span>
+                    <span
+                      className={`mt-1 inline-block rounded-lg border border-grey-mid bg-white px-4 py-2.5 ${strong ? "text-[17px] font-medium text-brand-ink" : "text-[15px] font-light text-ink"}`}
+                    >
+                      {q}
+                    </span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          ))}
         </div>
         <SlideMark />
       </section>
@@ -482,23 +504,31 @@ export function Usps({ title = "Why Self is different" }: { title?: string }) {
 /* Slide 26 */
 export function Feedback() {
   return (
-    <Gate>
-      <Band id="feedback" tone="sky" title="Feedback" className="relative">
-        <ul className="mt-12 grid gap-x-14 gap-y-10 md:grid-cols-2">
-          {FEEDBACK.map((f) => (
-            <li key={f.who}>
-              <blockquote className="text-[17px] italic leading-relaxed md:text-[18px]">
-                {f.parts[0]}
-                <span className="text-brand-ink">{f.parts[1]}</span>
-                {f.parts[2]}
-              </blockquote>
-              <p className="mt-2 text-sm font-light text-caption">{f.who}</p>
-            </li>
-          ))}
-        </ul>
-        <SlideMark />
-      </Band>
-    </Gate>
+    <section id="feedback" className="relative overflow-hidden bg-[#eef4f9] text-ink" aria-labelledby="feedback-title">
+      {/* Slide 26: portrait on the right, fading into the quotes */}
+      <img src="/deck/feedback.jpg" alt="" aria-hidden="true" className="absolute inset-y-0 right-0 hidden h-full w-[55%] object-cover object-right lg:block" />
+      <div className="absolute inset-0 hidden bg-gradient-to-r from-[#eef4f9] via-[#eef4f9]/95 to-transparent lg:block" aria-hidden="true" />
+      <div className="deck-x deck-y relative">
+        <div className="mx-auto max-w-[1312px]">
+          <h2 id="feedback-title" className="text-[22px] font-medium md:text-[28px]">
+            Feedback
+          </h2>
+          <ul className="mt-12 grid gap-x-14 gap-y-10 md:grid-cols-2 lg:max-w-[880px]">
+            {FEEDBACK.map((f) => (
+              <li key={f.who}>
+                <blockquote className="text-[17px] italic leading-relaxed md:text-[18px]">
+                  {f.parts[0]}
+                  <span className="text-brand-ink">{f.parts[1]}</span>
+                  {f.parts[2]}
+                </blockquote>
+                <p className="mt-2 text-sm font-light text-caption">{f.who}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <SlideMark />
+    </section>
   );
 }
 
@@ -543,6 +573,123 @@ export function LatestNews({ all = false }: { all?: boolean }) {
           See all news
         </Link>
       )}
+    </Band>
+  );
+}
+
+/* Self_Road_Map.pdf: Self → Education + Workplace → Relationships + Family → Life */
+export function Roadmap({ showLink = false }: { showLink?: boolean }) {
+  return (
+    <section id="roadmap" className="deck-x deck-y relative overflow-hidden bg-white" aria-labelledby="roadmap-title">
+      <div className="mx-auto max-w-[1312px]">
+        <h2 id="roadmap-title" className="text-[22px] font-medium md:text-[28px]">
+          {ROADMAP.title}
+        </h2>
+        <ul className="mt-4 grid gap-1">
+          {ROADMAP.principles.map((p) => (
+            <li key={p} className="text-[17px] font-light text-caption md:text-[18px]">
+              {p}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-14 grid gap-6 lg:grid-cols-[auto_1fr_1fr_1fr] lg:items-stretch">
+          <div className="flex items-center justify-center lg:pr-4">
+            <span className="grid h-36 w-36 place-items-center rounded-full bg-deck-gradient">
+              <SelfLogo tone="white" className="text-[44px]" />
+            </span>
+          </div>
+          {ROADMAP.phases.map((ph, i) => (
+            <div key={ph.when} className={`relative rounded-2xl p-6 md:p-8 ${["bg-[#e6e7e8]", "bg-[#eeeff0]", "bg-[#f5f5f6]"][i]}`}>
+              <div className="flex items-baseline justify-between">
+                <p className="text-[15px] font-medium text-brand-ink">{ph.label}</p>
+                <p className="text-right text-[15px] text-brand-ink">
+                  <span className="font-light">Yrs </span>
+                  <span className="font-medium">{ph.when.replace("Yrs ", "")}</span>
+                </p>
+              </div>
+              <div className="mx-auto mt-6 grid h-36 w-36 place-items-center rounded-full bg-deck-gradient px-3 text-center text-[18px] font-medium leading-tight text-white">
+                <span>
+                  {ph.hub.map((h, k) => (
+                    <span key={h} className="block">
+                      {k > 0 && <span className="block text-[15px]">+</span>}
+                      {h}
+                    </span>
+                  ))}
+                </span>
+              </div>
+              <ul className="mt-6 flex flex-wrap justify-center gap-2.5">
+                {ph.applets.map((a) => (
+                  <li key={a} className="grid min-w-[88px] place-items-center rounded-xl border border-grey-mid bg-white px-3 py-2.5 text-center leading-tight shadow-sm">
+                    <span className="text-[12px] font-light text-caption">My</span>
+                    <span className="text-[15px] font-medium">{a}</span>
+                  </li>
+                ))}
+              </ul>
+              {ph.extras && (
+                <ul className="mt-5 flex flex-wrap justify-center gap-2">
+                  {ph.extras.map((x) => (
+                    <li key={x} className="rounded-full border border-dashed border-brand/60 px-3 py-1 text-[13px] text-brand-ink">
+                      {x}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {ph.note && <p className="mt-5 text-center text-[13px] font-light text-grey-text">{ph.note}</p>}
+              {i < 2 && <Chevron className="absolute -right-4 top-1/2 hidden h-6 w-4 text-brand lg:block" />}
+            </div>
+          ))}
+        </div>
+        {showLink && (
+          <Link to="/roadmap" className="mt-10 inline-flex min-h-[48px] items-center gap-2 text-lg font-medium text-brand-ink hover:underline">
+            See the roadmap <Chevron />
+          </Link>
+        )}
+      </div>
+      <SlideMark />
+    </section>
+  );
+}
+
+/* Coming next in the app (manage-apps_layout_v1) */
+export function AppsNext() {
+  return (
+    <Band tone="grey" title="Apps in Self">
+      <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {ROADMAP.next.map((a) => (
+          <li key={a.name} className="flex items-center justify-between gap-4 rounded-xl bg-white p-5">
+            <span>
+              <span className="block text-[18px] font-medium">{a.name}</span>
+              <span className="block text-[15px] font-light text-grey-text">{a.line}</span>
+            </span>
+            <span className={`shrink-0 text-[13px] font-medium ${a.status === "Coming soon" ? "text-brand-ink" : "text-[#1f7a35]"}`}>{a.status}</span>
+          </li>
+        ))}
+      </ul>
+    </Band>
+  );
+}
+
+/* History: from the 2018 and 2019 decks to Self on the web */
+export function History() {
+  return (
+    <Band id="history" title="Our story">
+      <ol className="relative mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+        <span className="absolute left-0 right-0 top-[22px] hidden border-t border-dashed border-brand/50 md:block" aria-hidden="true" />
+        {HISTORY.map((h) => (
+          <li key={h.year} className="relative">
+            <span className="relative inline-grid h-11 place-items-center rounded-full bg-deck-gradient px-5 text-[18px] font-medium text-white">{h.year}</span>
+            <h3 className="mt-5 text-[20px] font-medium">{h.title}</h3>
+            <ul className="mt-3 grid gap-2">
+              {h.points.map((p) => (
+                <li key={p} className="flex gap-3 text-[16px] font-light text-grey-text">
+                  <Chevron className="mt-1.5 text-brand" />
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
     </Band>
   );
 }

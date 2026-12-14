@@ -17,6 +17,9 @@ import {
   Silence,
   Solution,
   Usps,
+  Roadmap,
+  AppsNext,
+  History,
 } from "./sections";
 import { BENEFITS, COMMUNITIES, CONTACT, DATA, ENSUITE, PILLARS, REGISTER, SECTORS, SOLUTION, TEAM } from "./content";
 
@@ -196,6 +199,7 @@ export function AboutPage() {
     <>
       <PageHero label="About" title="We help people learn, share and make healthy decisions." />
       <Mission />
+      <History />
       <Gate>
         <Band title="The Core Team">
           <ul className="mt-12 grid gap-12 md:grid-cols-3">
@@ -219,9 +223,24 @@ export function AboutPage() {
           </ul>
         </Band>
       </Gate>
+      <Roadmap showLink />
       <Band tone="grey">
         <p className="text-[18px] font-light">Know Self Limited · {CONTACT.place}</p>
       </Band>
+    </>
+  );
+}
+
+export function RoadmapPage() {
+  return (
+    <>
+      <PageHero label="Roadmap" title="Where Self is going">
+        <p>{SOLUTION.p1}</p>
+      </PageHero>
+      <Roadmap />
+      <AppsNext />
+      <History />
+      <RegisterBand />
     </>
   );
 }

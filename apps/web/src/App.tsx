@@ -11,6 +11,7 @@ import {
   OrganisationsPage,
   PrivacyDataPage,
   RegisterPage,
+  RoadmapPage,
   WhoItsForPage,
   WhySelfPage,
 } from "./pages";
@@ -29,6 +30,7 @@ export function App() {
           <Route path="/privacy-and-data" element={<PrivacyDataPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/news" element={<NewsPage />} />
+          <Route path="/roadmap" element={<RoadmapPage />} />
           <Route path="/investors" element={<InvestorsPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/register" element={<RegisterPage />} />

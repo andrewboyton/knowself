@@ -189,6 +189,8 @@ export const PILLARS: { id: PillarId; name: string; icon: string; screen?: strin
     id: "self-community",
     name: "Self Community",
     icon: "community",
+    screen: "/deck/screen-community.jpg",
+    screenAlt: "The Community screen with your groups, such as Surgeons - Edinburgh and Bullying and undermining, and groups you may like.",
     // EDIT: removed "Potential 3rd party product" (investor note).
     bullets: ["Support, share and learn", "Compare experiences", "Self ambassadors ensure quality and conduct"],
   },
@@ -196,6 +198,8 @@ export const PILLARS: { id: PillarId; name: string; icon: string; screen?: strin
     id: "self-service",
     name: "Self Service",
     icon: "service",
+    screen: "/deck/screen-service.jpg",
+    screenAlt: "The Services screen: discover support and care, and legal support, from specialist organisations.",
     bullets: [
       "Create legal and health bundles",
       "Discover relevant support options",
@@ -308,18 +312,19 @@ export const TEAM: { role: string; name: string; title: string; photo?: string; 
   },
   {
     role: "Co-Founder",
-    name: "Agnieszka Holda",
-    title: "Engineering leadership, HMI and user-centred product development",
+    name: "Agnieszka Hołda",
+    title: "Engineering leadership, human-centred innovation and holistic wellbeing",
     photo: "/team-aga-holda.jpg",
     bio: [
-      "Aga is an engineering leader who builds products around the people who use them. Over the past decade she has led the development of HMI, switchgear and interior control systems at Airbus Defence and Space, ALPS ALPINE, Aston Martin and McLaren Automotive, taking products from concept through to production.",
-      "She brings rigour to system architecture, hardware and software integration and supplier management, with a designer’s eye for how things feel to use. Aga studied at Warsaw University of Technology.",
+      "Aga brings an analytical and human-centred approach to innovation, shaped by over a decade of leading complex product development across the automotive, aerospace and defence industries, including Aston Martin and McLaren Automotive.",
+      "As a qualified Nutrition and Lifestyle Coach, Aga is passionate about the interplay between physical and mental health. She combines her engineering mindset with an interest in nutrition, the gut-brain connection and human behaviour to help people better understand their health and make meaningful, sustainable changes.",
     ],
   },
   {
     role: "Design",
     name: "Chris Emmett",
     title: "Product design and user experience - UX / UI",
+    photo: "/team-chris-emmett.jpg",
     bio: [
       "Chris creates compelling product and brand experiences through a user focused design approach that has been cultivated over more than 16+ years working with leading agencies, in-house teams and clients.",
     ],
@@ -339,4 +344,75 @@ export const CONTACT = {
   invest: "invest@knowself.co.uk",
   phones: ["+44 (0) 7866 261117", "+44 (0) 7971 785572"],
   place: "Leamington Spa, Warwickshire",
+};
+
+// History – facts from Self_pitch_2018, Self_pitch_v21 (2019), Knowself Introduction V4 and the 2019 website wireframes.
+export const HISTORY: { year: string; title: string; points: string[] }[] = [
+  {
+    year: "2018",
+    title: "Research and design",
+    points: [
+      "Research with individuals and focus groups",
+      "UX + UI design of the Self app",
+      "MVP - wireframe animations",
+      "First investment presentation for Know Self Limited",
+    ],
+  },
+  {
+    year: "2019",
+    title: "A working concept",
+    points: [
+      "Working concept iPhone app",
+      "Influencer support",
+      "Feedback from the NHS, the National Guardian's Office, Protect and Parliament",
+      "The Knowself ecosystem defined: Self (B2C) and EnSuite (B2B)",
+    ],
+  },
+  {
+    year: "2026",
+    title: "Self on the web",
+    points: [
+      "knowself.co.uk relaunched",
+      "app.knowself.co.uk opens for early testing: sign-up, your Self home and Manage apps",
+    ],
+  },
+];
+
+// Self_Road_Map.pdf – wording exact.
+export const ROADMAP = {
+  title: "Innovation roadmap",
+  principles: ["Broad depth through maturity", "Digital focus - Applets", "Integrated hardware opportunities", "Sustain growth and market position"],
+  phases: [
+    {
+      when: "Yrs 1-2",
+      label: "Focus",
+      hub: ["Education", "Workplace"],
+      applets: ["Education", "Career", "360", "Voice", "Truth", "CPD", "Training"],
+      note: "CPD = Continual Professional Development",
+    },
+    {
+      when: "Yrs 3-4",
+      label: "Opportunity",
+      hub: ["Relationships", "Family"],
+      applets: ["Relationship", "Fitness", "Personality"],
+      extras: ["IOT (Internet of Things)", "Wearables"],
+    },
+    {
+      when: "Yrs 5-7",
+      label: "Organisations",
+      hub: ["Life"],
+      applets: ["Footprint", "Environment", "Purpose", "Loss", "Legacy"],
+      extras: ["Recruitment - Self aware Candidates"],
+      note: "Partner with Government agencies to develop specific applets to monitor and record key cultural or society issues.",
+    },
+  ],
+  // manage-apps_layout_v1
+  next: [
+    { name: "Flag", line: "Report an incident", status: "In the app" },
+    { name: "Whistle", line: "Report something you know", status: "In the app" },
+    { name: "Spot", line: "Report a physical problem", status: "In the app" },
+    { name: "Return", line: "Back to work after time off", status: "In the app" },
+    { name: "Maternity return", line: "Back to work after maternity", status: "Coming soon" },
+    { name: "Maternity leave", line: "Planning your time off", status: "Coming soon" },
+  ],
 };
