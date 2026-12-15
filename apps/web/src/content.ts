@@ -15,6 +15,8 @@ export const HERO = {
   headline: "We help people learn, share and make healthy decisions.",
   // Slide 5
   sub: "The Self app is a tool for increasing self awareness and enabling healthy decision making.",
+  // NEW (Horizon 1). Flag for clinical review of wording.
+  support: "Understand what's shaping how you feel – body, mind and life – and get guidance that fits you.",
 };
 
 // Slide 2 – PENDING: statistics are 2016–2019 and need current sources.
@@ -181,8 +183,9 @@ export const PILLARS: { id: PillarId; name: string; icon: string; screen?: strin
       "Discover insights",
       // EDIT: deck reads "Self health score = AI analyses experiences + events + other data".
       "A Self Health score built from your experiences and events",
-      "Ability to link 3rd party devices such as smart watches",
-      "Link calendars for enhanced analytics",
+      // EDIT (Horizon 1): smart watches/wearables removed – they are on the roadmap for later years.
+      "See what might be connected across body, mind and life",
+      "Get small, personal steps to try",
     ],
   },
   {
@@ -414,5 +417,100 @@ export const ROADMAP = {
     { name: "Return", line: "Back to work after time off", status: "In the app" },
     { name: "Maternity return", line: "Back to work after maternity", status: "Coming soon" },
     { name: "Maternity leave", line: "Planning your time off", status: "Coming soon" },
+  ],
+};
+
+/* ---------- Horizon 1 additions (15 December 2026) ----------
+ * Spec: `claude/website-structure-from-pitch-v23.md` §1a, §4.6a, §4.9a, /organisations, /privacy-and-data.
+ * Stories: `claude/user-stories-holistic-health.md`.
+ * Privacy, anonymity and research promises: flag for legal review. Health wording: flag for clinical review.
+ */
+
+export const HOLISTIC = {
+  title: "Understand what's shaping how you feel",
+  intro:
+    "How you feel is rarely down to one thing. Self helps you notice the connections between your body, your mind and your life, then suggests small changes that fit you.",
+  lenses: [
+    { name: "Body", line: "Sleep, energy, eating, digestion, aches and pains" },
+    { name: "Mind", line: "Mood, stress, focus, motivation" },
+    { name: "Life", line: "Study and work pressure, relationships, money, feeling alone" },
+  ],
+  examples: [
+    "Eyes sore after long screen days? Self spots the pattern and suggests a break routine to try.",
+    "Back aching after desk-heavy weeks? See what else changes in those weeks.",
+    "Snacking more when deadlines hit? Notice the trigger, not just the habit.",
+  ],
+  safety: "Self doesn't diagnose. If something feels urgent, call NHS 111, or 999 in an emergency.",
+};
+
+export const TWO_WAYS = {
+  title: "Two ways to use Self",
+  options: [
+    { name: "On your own", line: "Subscribe as an individual. It's just you and Self. Your data is yours." },
+    {
+      name: "Through your workplace",
+      line: "Your employer offers Self as part of its employee wellbeing programme. They fund it; you still own your data.",
+    },
+  ],
+  promiseTitle: "Your employer never sees your personal data.",
+  promise:
+    "However you use Self, your employer has no access to your logs, scores, patterns, notes, messages or bookings. Nothing about you is shared unless you choose to share it, and you always see exactly what is shared and with whom.",
+  research:
+    "You can also choose to share anonymised data for research that helps improve wellbeing for everyone. It's strictly anonymised, safeguarded, and never sold or brokered to data businesses.",
+};
+
+export const SHARING = {
+  title: "How sharing works",
+  points: [
+    "Whether you subscribe yourself or get Self through work, your employer or university has no access to your data: no logs, scores, patterns, notes, messages or therapy bookings.",
+    "You can choose to share a specific experience or report with your organisation. You'll see exactly what will be shared before it goes, and you can share anonymously.",
+    "Your organisation may receive a guided wellbeing plan based on industry trends and anonymous trends across its people. You choose whether to contribute to your organisation's trends. It's off unless you switch it on, you can switch it off at any time, and your contribution is combined with others so it can never be traced back to you.",
+    "Industry trends come from published research and from anonymous, combined data across many organisations, never from any one person.",
+    "If you leave your job, your Self account and your data stay yours. You can carry on with an individual subscription or delete everything.",
+  ],
+};
+
+export const RESEARCH = {
+  title: "Sharing for research",
+  points: [
+    "You can choose to share your data for research. It's off unless you switch it on.",
+    "Before anything is used, it is strictly anonymised: your name, contact details, account and anything else that could identify you are removed, and the data is combined with other people's.",
+    "Research data is safeguarded. It's used only for approved wellbeing research, with partners such as universities, charities and public bodies, under agreements that forbid any attempt to identify anyone.",
+    "We never sell or broker your data to data businesses, advertisers or anyone else.",
+    "You can stop sharing at any time. Nothing new is shared after you switch it off. Data that has already been anonymised and combined into research can't be picked out again, because it no longer contains anything that identifies you.",
+    "We publish what the research is used for.",
+  ],
+};
+
+export const ORG_PROGRAMME = {
+  title: "An employee wellbeing programme",
+  intro:
+    "Offer Self to your people as part of your wellbeing programme. Self supports organisational health by helping each person understand and look after their own. Your organisation never sees anyone's personal data.",
+  points: ["Private by design", "Shared by choice", "Insight without surveillance"],
+  plansTitle: "Guided wellbeing plans for your organisation",
+  plans:
+    "Self gives your organisation a wellbeing plan shaped by two things: trends across your industry, and anonymous trends across your own people. The plan suggests where to focus – for example, rising tiredness around shift changes, or stress building before year-end – and practical actions to take, from policy and training to resources your people can use in Self.",
+  see: ["Themes and trends over time", "How you compare with your industry", "Recommended actions"],
+  never: [
+    "Any individual",
+    "Any personal data",
+    "Who uses Self",
+    "Who books support",
+    "Results for groups small enough to identify someone",
+  ],
+  how: "Organisation trends come only from people who choose to contribute anonymously. They're combined, and shown only when enough people take part, so no one can be identified.",
+};
+
+// Horizon 1 = innovation roadmap years 1–2 ("Focus": Education + Workplace). Use-case lines are proposals.
+export const HORIZON_ONE = {
+  title: "Coming in years 1–2",
+  intro: "Our first horizon focuses on study and work life. These apps are on the way.",
+  applets: [
+    { name: "Voice", line: "Speak up about something that's happening" },
+    { name: "Truth", line: "Record what happened, in your own words, safely" },
+    { name: "Education", line: "Make the most of study, and spot when it's getting too much" },
+    { name: "Career", line: "Reflect on where your work is taking you" },
+    { name: "Training", line: "Keep track of what you're learning" },
+    { name: "CPD", line: "Log continuing professional development in one place" },
   ],
 };

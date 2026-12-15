@@ -20,6 +20,12 @@ import {
   USPS,
   ROADMAP,
   HISTORY,
+  HOLISTIC,
+  TWO_WAYS,
+  SHARING,
+  RESEARCH,
+  ORG_PROGRAMME,
+  HORIZON_ONE,
 } from "./content";
 
 /* Slide 1 + slide 5 phone */
@@ -31,6 +37,7 @@ export function Hero() {
           <SelfLogo className="text-[64px] md:text-[88px]" />
           <h1 className="mt-6 text-[32px] font-medium leading-[1.15] md:text-[48px]">{HERO.headline}</h1>
           <p className="mx-auto mt-6 max-w-xl text-[20px] font-light leading-snug md:mx-0 md:text-[26px]">{HERO.sub}</p>
+          <p className="mx-auto mt-4 max-w-xl text-[18px] font-light leading-snug text-grey-text md:mx-0 md:text-[20px]">{HERO.support}</p>
           <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row md:items-start">
             <Link to="/register" className="btn-primary">
               Register interest
@@ -400,7 +407,8 @@ export function Mission() {
         <p className="mt-4 max-w-xl text-[16px] font-light md:text-[17px]">{MISSION.intro}</p>
         <ol className="mt-12 grid gap-8 md:ml-[12%] md:gap-10">
           {MISSION.missions.map((m, i) => (
-            <li key={m} className="flex items-start gap-5 text-[20px] leading-snug md:text-[24px]">
+            <li key={m} className={`flex items-start gap-5 text-[20px] leading-snug md:text-[24px] ${i >= 3 ? "opacity-75" : ""}`}>
+              {i === 3 && <span className="sr-only">Where we're heading:</span>}
               <Chevron className="mt-2" />
               <span>
                 <span className="font-medium">Mission {i + 1}</span>
@@ -409,6 +417,7 @@ export function Mission() {
             </li>
           ))}
         </ol>
+        <p className="mt-8 text-[14px] font-medium uppercase tracking-wide text-white/80 md:ml-[12%]">Missions 4 and 5: where we're heading</p>
       </div>
       <SlideMark tone="white" />
     </section>
@@ -690,6 +699,152 @@ export function History() {
           </li>
         ))}
       </ol>
+    </Band>
+  );
+}
+
+/* ---------- Horizon 1 sections ---------- */
+
+function Ticks({ items, tone = "red" }: { items: string[]; tone?: "red" | "white" }) {
+  return (
+    <ul className="mt-6 grid gap-4">
+      {items.map((p) => (
+        <li key={p} className={`flex gap-4 text-[16px] font-light md:text-[17px] ${tone === "white" ? "text-white" : "text-grey-text"}`}>
+          <Chevron className={`mt-1.5 ${tone === "white" ? "text-white" : "text-brand"}`} />
+          {p}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/* Body / Mind / Life */
+export function Holistic() {
+  const icons = ["health", "reflection", "connect"];
+  return (
+    <Band id="body-mind-life" title={HOLISTIC.title} className="relative">
+      <p className="mt-4 max-w-3xl text-[20px] font-light leading-snug md:text-[24px]">{HOLISTIC.intro}</p>
+      <ul className="mt-12 grid gap-10 md:grid-cols-3">
+        {HOLISTIC.lenses.map((l, i) => (
+          <li key={l.name} className="md:border-l md:border-dashed md:border-grey-mid md:pl-8 first:md:border-0 first:md:pl-0">
+            <span className="grid h-16 w-16 place-items-center rounded-full border border-[#e6e7e8] text-brand">
+              <Icon name={icons[i]} />
+            </span>
+            <h3 className="mt-5 text-[22px] font-medium">{l.name}</h3>
+            <p className="mt-2 text-[17px] font-light text-grey-text">{l.line}</p>
+          </li>
+        ))}
+      </ul>
+      <ul className="mt-12 grid gap-4 md:grid-cols-3">
+        {HOLISTIC.examples.map((e) => (
+          <li key={e} className="rounded-2xl bg-grey-light p-6 text-[17px] font-light leading-snug">
+            {e}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-8 max-w-3xl text-[16px] font-medium">{HOLISTIC.safety}</p>
+      <Link to="/register" className="btn-primary mt-8">
+        Register interest
+      </Link>
+      <SlideMark />
+    </Band>
+  );
+}
+
+/* Individual or employer, and the employer promise */
+export function TwoWays({ showLink = true }: { showLink?: boolean }) {
+  return (
+    <>
+      <Band id="two-ways" tone="grey" title={TWO_WAYS.title}>
+        <ul className="mt-10 grid gap-6 md:grid-cols-2">
+          {TWO_WAYS.options.map((o) => (
+            <li key={o.name} className="rounded-2xl bg-white p-8">
+              <h3 className="text-[22px] font-medium text-brand-ink">{o.name}</h3>
+              <p className="mt-3 text-[17px] font-light leading-snug">{o.line}</p>
+            </li>
+          ))}
+        </ul>
+      </Band>
+      <Band tone="gradient">
+        <p className="text-[26px] font-medium leading-tight md:text-[34px]">{TWO_WAYS.promiseTitle}</p>
+        <p className="mt-4 max-w-3xl text-[20px] font-light leading-snug md:text-[24px]">{TWO_WAYS.promise}</p>
+        <p className="mt-8 max-w-3xl text-[19px] font-light leading-snug md:text-[20px]">{TWO_WAYS.research}</p>
+        {showLink && (
+          <Link to="/privacy-and-data#sharing" className="mt-8 inline-flex min-h-[48px] items-center gap-2 text-lg font-medium text-white underline-offset-4 hover:underline">
+            How sharing works <Chevron />
+          </Link>
+        )}
+      </Band>
+    </>
+  );
+}
+
+export function Sharing() {
+  return (
+    <Band id="sharing" title={SHARING.title}>
+      <div className="max-w-3xl">
+        <Ticks items={SHARING.points} />
+      </div>
+    </Band>
+  );
+}
+
+export function Research() {
+  return (
+    <Band id="research" tone="grey" title={RESEARCH.title}>
+      <div className="max-w-3xl">
+        <Ticks items={RESEARCH.points} />
+      </div>
+    </Band>
+  );
+}
+
+export function OrgProgramme() {
+  return (
+    <>
+      <Band id="wellbeing-programme" title={ORG_PROGRAMME.title}>
+        <p className="mt-4 max-w-3xl text-[20px] font-light leading-snug md:text-[24px]">{ORG_PROGRAMME.intro}</p>
+        <ul className="mt-10 flex flex-wrap gap-3">
+          {ORG_PROGRAMME.points.map((p) => (
+            <li key={p} className="rounded-full bg-deck-gradient px-5 py-2.5 text-[16px] font-medium text-white">
+              {p}
+            </li>
+          ))}
+        </ul>
+      </Band>
+      <Band id="wellbeing-plans" tone="grey" title={ORG_PROGRAMME.plansTitle}>
+        <p className="mt-4 max-w-3xl text-[18px] font-light leading-snug md:text-[20px]">{ORG_PROGRAMME.plans}</p>
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <div className="rounded-2xl bg-white p-8">
+            <h3 className="text-[20px] font-medium">What you see</h3>
+            <Ticks items={ORG_PROGRAMME.see} />
+          </div>
+          <div className="rounded-2xl bg-white p-8">
+            <h3 className="text-[20px] font-medium">What you never see</h3>
+            <Ticks items={ORG_PROGRAMME.never} />
+          </div>
+        </div>
+        <p className="mt-8 max-w-3xl text-[15px] font-light text-grey-text">{ORG_PROGRAMME.how}</p>
+      </Band>
+    </>
+  );
+}
+
+export function HorizonOne() {
+  return (
+    <Band id="horizon-1" title={HORIZON_ONE.title} intro={HORIZON_ONE.intro}>
+      <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {HORIZON_ONE.applets.map((a) => (
+          <li key={a.name} className="flex items-start justify-between gap-4 rounded-xl border border-grey-mid bg-white p-5 shadow-sm">
+            <span>
+              <span className="block text-[13px] font-light text-caption">My</span>
+              <span className="block text-[18px] font-medium">{a.name}</span>
+              <span className="mt-1 block text-[15px] font-light text-grey-text">{a.line}</span>
+            </span>
+            <span className="shrink-0 text-[13px] font-medium text-brand-ink">Coming soon</span>
+          </li>
+        ))}
+      </ul>
     </Band>
   );
 }

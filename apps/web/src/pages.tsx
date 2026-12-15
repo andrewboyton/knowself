@@ -20,6 +20,12 @@ import {
   Roadmap,
   AppsNext,
   History,
+  Holistic,
+  TwoWays,
+  Sharing,
+  Research,
+  OrgProgramme,
+  HorizonOne,
 } from "./sections";
 import { BENEFITS, COMMUNITIES, CONTACT, DATA, ENSUITE, PILLARS, REGISTER, SECTORS, SOLUTION, TEAM } from "./content";
 
@@ -34,9 +40,11 @@ export function HomePage() {
       <Solution />
       <Benefits />
       <HowAppWorks />
+      <Holistic />
       <Audience />
       <Mission />
       <DataPromise />
+      <TwoWays />
       <Feedback />
       <RegisterBand />
       <LatestNews />
@@ -102,6 +110,7 @@ export function HowItWorksPage() {
           </div>
         </section>
       ))}
+      <Holistic />
       <Benefits />
       <RegisterBand />
     </>
@@ -163,6 +172,7 @@ export function OrganisationsPage() {
           </ul>
         </div>
       </Band>
+      <OrgProgramme />
       <Usps />
       <Feedback />
       <Band tone="grey" title="Talk to us">
@@ -180,6 +190,9 @@ export function PrivacyDataPage() {
     <>
       <PageHero label="Privacy & data" title={DATA.title} />
       <DataPromise showLink={false} />
+      <TwoWays showLink={false} />
+      <Sharing />
+      <Research />
       <Gate>
         <Band tone="grey">
           <p className="max-w-3xl text-[17px] font-light">
@@ -238,6 +251,7 @@ export function RoadmapPage() {
         <p>{SOLUTION.p1}</p>
       </PageHero>
       <Roadmap />
+      <HorizonOne />
       <AppsNext />
       <History />
       <RegisterBand />
