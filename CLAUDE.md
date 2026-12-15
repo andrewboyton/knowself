@@ -1,7 +1,7 @@
 # Working on this repo
 
 - Two products: `apps/web` (knowself.co.uk, public) and `apps/app` (app.knowself.co.uk, signed-in). Always say which one a change affects.
-- Naming: the app is **Self**; the company and domain are **Knowself**.
+- Naming: the app is **Self**; the company is **Know Self** (Know Self Limited). Use the lockup **"Self by Know Self"** everywhere the brand is named. "knowself" appears only in the domain and email addresses (knowself.co.uk).
 - The app screens are a fixed design spec (Claude project doc `claude/app-design-spec-and-user-journeys.md` and the layout PDFs). Match them; ask before redesigning.
 - Use the tokens in `packages/ui/tailwind-preset.cjs` (brand red `#ee3550`, A = 6% of width via `--a`). `#939597` and `#bbbdc0` are never body-text colours. Small red text uses `brand-ink` (`#c81a36`).
 - British English. Warm, plain, non-clinical tone. No alarmist language.

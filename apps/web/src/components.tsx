@@ -60,9 +60,9 @@ function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-grey-light bg-white/95 backdrop-blur">
       <div className="deck-x mx-auto flex h-16 max-w-[1440px] items-center justify-between">
-        <Link to="/" className="flex items-baseline gap-2" aria-label="Self by Knowself, home">
+        <Link to="/" className="flex items-baseline gap-2" aria-label="Self by Know Self, home">
           <SelfLogo className="text-3xl" />
-          <span className="text-sm font-light text-ink-soft">by Knowself</span>
+          <span className="text-sm font-light text-ink-soft">by Know Self</span>
         </Link>
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
           {NAV.map((n) => (
@@ -123,7 +123,10 @@ function Footer() {
     <footer className="deck-x border-t border-grey-light bg-white py-14">
       <div className="mx-auto grid max-w-[1312px] gap-10 md:grid-cols-[1.2fr_1fr_1fr]">
         <div>
-          <SelfLogo className="text-4xl" />
+          <p className="flex items-baseline gap-2">
+            <SelfLogo className="text-4xl" />
+            <span className="text-sm font-light text-ink-soft">by Know Self</span>
+          </p>
           <p className="mt-4 max-w-xs text-[15px] font-light text-ink-soft">Learn, share and help make a difference.</p>
         </div>
         <div>

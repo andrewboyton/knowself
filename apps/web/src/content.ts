@@ -368,7 +368,7 @@ export const HISTORY: { year: string; title: string; points: string[] }[] = [
       "Working concept iPhone app",
       "Influencer support",
       "Feedback from the NHS, the National Guardian's Office, Protect and Parliament",
-      "The Knowself ecosystem defined: Self (B2C) and EnSuite (B2B)",
+      "The Know Self ecosystem defined: Self (B2C) and EnSuite (B2B)",
     ],
   },
   {
