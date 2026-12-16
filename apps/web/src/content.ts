@@ -291,13 +291,13 @@ export const USPS: { lead: string; rest: string }[] = [
 // Slide 26 – red phrases highlighted exactly as the slide
 export const FEEDBACK_PENDING = "Needs written consent from each person quoted (and current job titles).";
 export const FEEDBACK: { parts: [string, string, string]; who: string }[] = [
-  { parts: ["“Self is ", "a progressive solution", " for progressive individuals and organisations that want to thrive.”"], who: "- Matt Western, MP" },
+  { parts: ["“Self is ", "a progressive solution", " for progressive individuals and organisations that want to thrive.”"], who: "- Member of Parliament" },
   { parts: ["“This is a good way for students to build a relationship ", "without the anxiety of speaking face to face.", "”"], who: "- College focus group" },
   { parts: ["“Self is a ", "proactive, protective", " modern day tool that could have SAVED me from 7 Yrs of heartache and hell!!!”"], who: "- Whistleblower, Senior Nurse, Member of Patients First" },
-  { parts: ["“There are other companies out there, but I can see that ", "you really understand the problem.", " I would like to follow your progress.”"], who: "- Tom Grimes, Head of Whistleblowing, NHS Improvement" },
+  { parts: ["“There are other companies out there, but I can see that ", "you really understand the problem.", " I would like to follow your progress.”"], who: "- Head of Whistleblowing, NHS Improvement" },
   { parts: ["“The GMC and NHS should be encouraging Self to facilitate ", "disclosure & reporting.", "”"], who: "- Senior Consultant Medical Oncologist, London" },
-  { parts: ["“From all the technologies we have reviewed, you have demonstrated that ", "you understand the nature and complexity of speaking out", " in organisations.”"], who: "- Russell Parkinson, Head of National Guardian Office, NHSI, NHSE and CQC" },
-  { parts: ["“If I had to speak out in an organisation, ", "I would prefer to use your app", " over a support line like ours.”"], who: "- Francesca West, CEO, Protect (previously Public Concern at Work)" },
+  { parts: ["“From all the technologies we have reviewed, you have demonstrated that ", "you understand the nature and complexity of speaking out", " in organisations.”"], who: "- Head of National Guardian Office, NHSI, NHSE and CQC" },
+  { parts: ["“If I had to speak out in an organisation, ", "I would prefer to use your app", " over a support line like ours.”"], who: "- CEO, Protect (previously Public Concern at Work)" },
 ];
 
 // Slide 22
