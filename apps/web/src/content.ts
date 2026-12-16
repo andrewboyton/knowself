@@ -349,12 +349,23 @@ export const CONTACT = {
   place: "Leamington Spa, Warwickshire",
 };
 
-// History – facts from Self_pitch_2018, Self_pitch_v21 (2019), Knowself Introduction V4 and the 2019 website wireframes.
+// History – 2016–2018 milestones from Drew (16 Dec 2026); other facts from Self_pitch_2018, Self_pitch_v21 (2019), Knowself Introduction V4 and the 2019 website wireframes.
 export const HISTORY: { year: string; title: string; points: string[] }[] = [
   {
+    year: "2016",
+    title: "Ideation",
+    points: ["Concept of Encol - Enabling Collaboration", "Concept of CEO360"],
+  },
+  {
+    year: "2017",
+    title: "The first MVP",
+    points: ["Development of the EnSos MVP - Enabling Secure Open Speech"],
+  },
+  {
     year: "2018",
-    title: "Research and design",
+    title: "NHS pilot, research and design",
     points: [
+      "Pilot of EnSos in the NHS",
       "Research with individuals and focus groups",
       "UX + UI design of the Self app",
       "MVP - wireframe animations",

@@ -682,8 +682,8 @@ export function AppsNext() {
 export function History() {
   return (
     <Band id="history" title="Our story">
-      <ol className="relative mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
-        <span className="absolute left-0 right-0 top-[22px] hidden border-t border-dashed border-brand/50 md:block" aria-hidden="true" />
+      <ol className="relative mt-12 grid gap-10 sm:grid-cols-2 md:grid-cols-3 md:gap-8 lg:grid-cols-5 lg:gap-6">
+        <span className="absolute left-0 right-0 top-[22px] hidden border-t border-dashed border-brand/50 lg:block" aria-hidden="true" />
         {HISTORY.map((h) => (
           <li key={h.year} className="relative">
             <span className="relative inline-grid h-11 place-items-center rounded-full bg-deck-gradient px-5 text-[18px] font-medium text-white">{h.year}</span>
