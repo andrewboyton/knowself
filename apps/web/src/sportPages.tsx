@@ -79,7 +79,7 @@ function SportCards({ exclude }: { exclude?: string }) {
   );
 }
 
-function HelpNow() {
+function HelpNow({ extra = [] }: { extra?: { name: string; detail: string }[] }) {
   return (
     <section className="deck-x border-t border-grey-light bg-white py-12" aria-labelledby="help-now-title">
       <div className="mx-auto max-w-[1312px]">
@@ -87,8 +87,8 @@ function HelpNow() {
           {HELP_NOW.title}
         </h2>
         <p className="mt-2 text-[16px] font-light text-grey-text">{HELP_NOW.intro}</p>
-        <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {HELP_NOW.items.map((h) => (
+        <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          {[...HELP_NOW.items, ...extra].map((h) => (
             <li key={h.name} className="rounded-xl border border-grey-light p-5">
               <span className="block text-[16px] font-medium">{h.name}</span>
               <span className="mt-1 block text-[15px] font-light text-grey-text">{h.detail}</span>
@@ -247,7 +247,7 @@ export function SportPage() {
       <Band title="Other sports">
         <SportCards exclude={sport.slug} />
       </Band>
-      <HelpNow />
+      <HelpNow extra={sport.extraHelp} />
     </>
   );
 }

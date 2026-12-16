@@ -9,13 +9,14 @@
  *  - How-Self-helps copy describes Self Disclosure and organisation sharing, which the brief puts in Phase 2.
  */
 
-export type ThemeId = "eating" | "abuse" | "body" | "mental" | "career";
+export type ThemeId = "eating" | "abuse" | "body" | "mental" | "gambling" | "career";
 
 export const THEMES: { id: ThemeId; name: string; icon: string }[] = [
   { id: "eating", name: "Eating and fuelling", icon: "health" },
   { id: "abuse", name: "Sexual abuse and safeguarding", icon: "disclosure" },
   { id: "body", name: "Body image and weighing", icon: "reflection" },
   { id: "mental", name: "Mental health and culture", icon: "community" },
+  { id: "gambling", name: "Gambling", icon: "share" },
   { id: "career", name: "End of career", icon: "service" },
 ];
 
@@ -30,6 +31,7 @@ export type SportPage = {
   findings: Finding[];
   selfHelps: { theme: ThemeId; text: string }[];
   forOrganisations: string;
+  extraHelp?: { name: string; detail: string }[];
 };
 
 const S = {
@@ -40,6 +42,11 @@ const S = {
   ljmu: { label: "Liverpool John Moores University: carbohydrate fear and body image in elite women's football (2022)", url: "https://researchonline.ljmu.ac.uk/17248/" },
   pfaInjury: { label: "Express & Star: PFA survey on fear of injury (2024)", url: "https://www.expressandstar.com/sport/football/2024/10/10/study-finds-injury-fear-has-mental-health-impact-on-footballers/" },
   pfaBullying: { label: "Sky Sports: PFA wellbeing data on bullying (2022)", url: "https://www.skysports.com/football/news/11095/12716768/pfa-survey-reveals-serious-issues-in-football-with-bullying-reported-by-almost-10-per-cent-of-male-footballers" },
+  ppfGambling: { label: "Professional Cricketers' Association: PPF research on problem gambling among professional sportsmen (2014)", url: "https://www.thepca.co.uk/?p=7930" },
+  bristolGrassroots: { label: "University of Bristol: gambling problems among grassroots footballers (2025)", url: "https://www.bristol.ac.uk/news/2025/december/grassroots-football-and-gambling.html" },
+  faBettingRules: { label: "Walker Morris: the FA's betting rules (Rule E8)", url: "https://walkermorris.co.uk/?p=26372" },
+  plShirtBan: { label: "Yahoo Sport: Premier League ban on front-of-shirt gambling sponsors from 2026-27", url: "https://uk.sports.yahoo.com/news/premier-league-clubs-ban-gambling-112115133.html" },
+  bristolAds: { label: "Front Office Sports: gambling advertising after the shirt ban (2026)", url: "https://frontofficesports.com/article/english-soccer-still-inundated-by-gambling-ads-despite-jersey-ban/" },
   ppf: { label: "State of Mind Sport: Professional Players Federation past-player survey", url: "https://stateofmindsport.org/?p=12768" },
   pfaSsas: { label: "PFA: Survivor Support Advocate Service", url: "https://www.thepfa.com/news/2021/3/17/sheldon-report-statement" },
   swimListening: { label: "Swim England: Heart of Aquatics Listening Research report (2024)", url: "https://swimswam.com/wp-content/uploads/2024/03/Swim-England-Listening-Report.pdf" },
@@ -102,7 +109,7 @@ export const SPORTS: SportPage[] = [
   {
     slug: "football",
     name: "Football",
-    strap: "From academy to retirement, in the women's and men's game.",
+    strap: "From academy to retirement, in the women's and men's game, on and off the pitch.",
     intro:
       "Football is the UK's biggest sport, with millions of players from grassroots and academies to the professional game. Its reach means that when harm happens, it affects a great many people.",
     findings: [
@@ -127,6 +134,11 @@ export const SPORTS: SportPage[] = [
         sources: [S.pfaInjury, S.pfaBullying],
       },
       {
+        theme: "gambling",
+        text: "Research for the Professional Players Federation found that 6.1% of professional footballers and cricketers would be classed as problem gamblers, compared with 1.9% of young men in the general population. Rates were highest among lower-paid players, and only a quarter had received any education on safer gambling. The risk reaches the grassroots game too: a 2025 University of Bristol study found 13% of adult grassroots footballers met the threshold for problem gambling, five times the general population rate, and 22% of the 11 to 15-year-old players surveyed had gambled in the past month. FA rules ban players from betting on any football, anywhere in the world, and several professional players have been sanctioned in recent years, in some cases where a gambling addiction was recognised. Premier League clubs removed gambling sponsors from the front of their shirts from the 2026-27 season, but gambling brands remain highly visible around the game.",
+        sources: [S.ppfGambling, S.bristolGrassroots, S.faBettingRules, S.plShirtBan, S.bristolAds],
+      },
+      {
         theme: "career",
         text: "In a Professional Players Federation survey of around 800 former footballers, rugby players and cricketers, 54% had worried about their mental and emotional wellbeing since retiring, only around 4 in 10 of those sought help, and 52% had financial difficulties in the five years after they stopped playing.",
         sources: [S.ppf],
@@ -137,8 +149,10 @@ export const SPORTS: SportPage[] = [
       { theme: "eating", text: "Self Reflection captures how training, food and comments made you feel in a few taps. Self has no calorie counting and no weight tracking." },
       { theme: "body", text: "Self Health shows patterns over time, for example how mood dips around certain sessions or conversations, so players can see what is affecting them and talk about it." },
       { theme: "mental", text: "Self Community connects players with others who understand, with Self ambassadors keeping conversations safe. Self Service helps players find qualified specialists." },
+      { theme: "gambling", text: "Self Reflection and Self Health help players notice their own patterns, such as betting more after a defeat, a dropped place or an injury, before habits become harmful. Self Service connects players with specialist gambling support, and Self Community offers support from people who understand the pressures of the game, from the academy to the dressing room." },
       { theme: "career", text: "Self supports life after football: the Return app for coming back after time away, and applets on our roadmap such as My Career, My Purpose and My Loss for building an identity beyond the game." },
     ],
+    extraHelp: [{ name: "National Gambling Helpline", detail: "0808 8020 133, free, 24 hours a day (GamCare)." }],
     forOrganisations:
       "Clubs, academies, leagues and player associations can use EnSuite to understand their culture through anonymous, combined insight from the people inside it, and to give players a safe route to speak up that is independent of the coaching team.",
   },
