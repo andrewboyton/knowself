@@ -238,7 +238,7 @@ export function AboutPage() {
       </Gate>
       <Roadmap showLink />
       <Band tone="grey">
-        <p className="text-[18px] font-light">Know Self Limited · {CONTACT.place}</p>
+        <p className="text-[18px] font-light">Know Self · {CONTACT.place}</p>
       </Band>
     </>
   );
@@ -272,7 +272,7 @@ export function NewsPage() {
 export function InvestorsPage() {
   return (
     <>
-      <PageHero label="Investors" title="Know Self Limited">
+      <PageHero label="Investors" title="Know Self">
         <p>We help people learn, share and make healthy decisions. Our investor presentation is available on request.</p>
       </PageHero>
       <Band>

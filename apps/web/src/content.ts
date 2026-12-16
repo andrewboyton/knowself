@@ -358,7 +358,7 @@ export const HISTORY: { year: string; title: string; points: string[] }[] = [
       "Research with individuals and focus groups",
       "UX + UI design of the Self app",
       "MVP - wireframe animations",
-      "First investment presentation for Know Self Limited",
+      "First investment presentation for Know Self",
     ],
   },
   {

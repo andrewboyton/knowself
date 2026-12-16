@@ -170,7 +170,7 @@ function Footer() {
         </nav>
       </div>
       <p className="mx-auto mt-12 max-w-[1312px] text-sm font-light text-ink-soft">
-        Know Self Limited Copyright © {new Date().getFullYear()}
+        Know Self Copyright © {new Date().getFullYear()}
       </p>
     </footer>
   );
