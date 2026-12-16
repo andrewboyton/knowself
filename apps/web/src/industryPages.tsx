@@ -2,11 +2,12 @@ import { Link, useParams } from "react-router-dom";
 import { Band, Chevron, Gate, Icon, PageHero } from "./components";
 import { NotFoundPage } from "./pages";
 import { CONTACT } from "./content";
-import { HELP_NOW, SPORT_HUB, SPORTS, THEMES, type Ambassador, type Ambassadors, type Finding, type Source, type ThemeId } from "./sport";
+import type { Ambassador, Ambassadors, HelpItem, Industry, Source } from "./industry";
+import { INDUSTRIES } from "./industries";
 
-const themeOf = (id: ThemeId) => THEMES.find((t) => t.id === id)!;
+const themeOf = (ind: Industry, id: string) => ind.themes.find((t) => t.id === id)!;
 
-function Breadcrumb({ sport }: { sport?: string }) {
+function Breadcrumb({ ind, page }: { ind: Industry; page?: string }) {
   return (
     <nav aria-label="Breadcrumb" className="deck-x bg-white pt-8">
       <ol className="mx-auto flex max-w-[1312px] flex-wrap items-center gap-2 text-[14px] font-light text-grey-text">
@@ -19,20 +20,20 @@ function Breadcrumb({ sport }: { sport?: string }) {
           <Chevron className="h-3 w-2 text-brand" />
         </li>
         <li>
-          {sport ? (
-            <Link to="/organisations/sport" className="link">
-              Sport
+          {page ? (
+            <Link to={ind.path} className="link">
+              {ind.name}
             </Link>
           ) : (
-            <span aria-current="page">Sport</span>
+            <span aria-current="page">{ind.name}</span>
           )}
         </li>
-        {sport && (
+        {page && (
           <>
             <li aria-hidden="true">
               <Chevron className="h-3 w-2 text-brand" />
             </li>
-            <li aria-current="page">{sport}</li>
+            <li aria-current="page">{page}</li>
           </>
         )}
       </ol>
@@ -56,15 +57,13 @@ function SourceLinks({ sources }: { sources: Source[] }) {
   );
 }
 
-function SportCards({ exclude }: { exclude?: string }) {
+function PageCards({ ind, exclude }: { ind: Industry; exclude?: string }) {
+  const pages = ind.pages.filter((s) => s.slug !== exclude);
   return (
-    <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      {SPORTS.filter((s) => s.slug !== exclude).map((s) => (
+    <ul className={`mt-10 grid gap-5 sm:grid-cols-2 ${pages.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
+      {pages.map((s) => (
         <li key={s.slug}>
-          <Link
-            to={`/organisations/sport/${s.slug}`}
-            className="group flex h-full flex-col justify-between rounded-2xl bg-deck-gradient p-7 text-white transition hover:shadow-lg"
-          >
+          <Link to={`${ind.path}/${s.slug}`} className="group flex h-full flex-col justify-between rounded-2xl bg-deck-gradient p-7 text-white transition hover:shadow-lg">
             <span>
               <span className="block text-[26px] font-medium">{s.name}</span>
               <span className="mt-2 block text-[16px] font-light text-white/90">{s.strap}</span>
@@ -79,16 +78,17 @@ function SportCards({ exclude }: { exclude?: string }) {
   );
 }
 
-function HelpNow({ extra = [] }: { extra?: { name: string; detail: string }[] }) {
+function HelpNow({ ind, extra = [] }: { ind: Industry; extra?: HelpItem[] }) {
+  const items = [...ind.help.items, ...extra];
   return (
     <section className="deck-x border-t border-grey-light bg-white py-12" aria-labelledby="help-now-title">
       <div className="mx-auto max-w-[1312px]">
         <h2 id="help-now-title" className="text-[20px] font-medium">
-          {HELP_NOW.title}
+          {ind.help.title}
         </h2>
-        <p className="mt-2 text-[16px] font-light text-grey-text">{HELP_NOW.intro}</p>
-        <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          {[...HELP_NOW.items, ...extra].map((h) => (
+        <p className="mt-2 text-[16px] font-light text-grey-text">{ind.help.intro}</p>
+        <ul className={`mt-5 grid gap-3 sm:grid-cols-2 ${items.length > 4 ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}>
+          {items.map((h) => (
             <li key={h.name} className="rounded-xl border border-grey-light p-5">
               <span className="block text-[16px] font-medium">{h.name}</span>
               <span className="mt-1 block text-[15px] font-light text-grey-text">{h.detail}</span>
@@ -100,32 +100,48 @@ function HelpNow({ extra = [] }: { extra?: { name: string; detail: string }[] })
   );
 }
 
-function TalkToUs({ sport }: { sport?: string }) {
+function TalkToUs({ ind, name }: { ind: Industry; name?: string }) {
   return (
     <Band tone="grey" title="Talk to us">
-      <p className="mt-4 max-w-2xl text-[18px] font-light">
-        {sport
-          ? `Clubs, academies, governing bodies and player associations in ${sport.toLowerCase()}: we'd love to hear how Self could help your people.`
-          : "Clubs, academies, governing bodies and player associations: we'd love to hear how Self could help your people."}
-      </p>
-      <a className="btn-primary mt-8" href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(`Self for ${sport ?? "sport"}`)}`}>
+      <p className="mt-4 max-w-2xl text-[18px] font-light">{ind.talk(name)}</p>
+      <a className="btn-primary mt-8" href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(`Self for ${name ?? ind.name}`)}`}>
         Email {CONTACT.email}
       </a>
     </Band>
   );
 }
 
-export function SportHubPage() {
+function HowSelfHelps({ ind }: { ind: Industry }) {
+  return (
+    <section className="deck-x deck-y bg-deck-gradient text-white">
+      <div className="mx-auto max-w-[1312px]">
+        <h2 className="text-[22px] font-medium md:text-[28px]">{ind.helps.title}</h2>
+        <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
+          {ind.helps.rows.map((r) => (
+            <li key={r.name}>
+              <Icon name={r.icon} className="h-10 w-10" />
+              <h3 className="mt-4 text-[19px] font-medium">{r.name}</h3>
+              <p className="mt-2 text-[16px] font-light leading-relaxed text-white/95">{r.text}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-12 max-w-3xl text-[18px] font-light">{ind.helps.org}</p>
+      </div>
+    </section>
+  );
+}
+
+function IndustryHub({ ind }: { ind: Industry }) {
   return (
     <>
-      <Breadcrumb />
-      <PageHero label="Organisations · Sport" title={SPORT_HUB.strap}>
-        <p>{SPORT_HUB.intro}</p>
+      <Breadcrumb ind={ind} />
+      <PageHero label={`Organisations · ${ind.name}`} title={ind.hub.strap}>
+        <p>{ind.hub.intro}</p>
       </PageHero>
-      <Band title="What UK sport has learned">
+      <Band title={ind.hub.learnedTitle}>
         <ul className="mt-10 grid gap-8 md:grid-cols-2">
-          {SPORT_HUB.common.map((c) => {
-            const t = themeOf(c.theme);
+          {ind.hub.common.map((c) => {
+            const t = themeOf(ind, c.theme);
             return (
               <li key={c.text} className="flex gap-5">
                 <Icon name={t.icon} className="h-10 w-10 shrink-0 text-brand" />
@@ -138,64 +154,38 @@ export function SportHubPage() {
             );
           })}
         </ul>
-        <p className="mt-12 max-w-3xl text-[18px] font-light">{SPORT_HUB.duty}</p>
-        <SourceLinks sources={[SPORT_HUB.dutySource]} />
+        {ind.hub.note && (
+          <>
+            <p className="mt-12 max-w-3xl text-[18px] font-light">{ind.hub.note}</p>
+            {ind.hub.noteSources && <SourceLinks sources={ind.hub.noteSources} />}
+          </>
+        )}
       </Band>
-      <Band tone="grey" title="Choose your sport">
-        <SportCards />
+      <Band tone="grey" title={ind.hub.chooseTitle}>
+        <PageCards ind={ind} />
       </Band>
-      <HowSelfHelpsAll />
-      <TalkToUs />
-      <HelpNow />
+      <HowSelfHelps ind={ind} />
+      <TalkToUs ind={ind} />
+      <HelpNow ind={ind} />
     </>
   );
 }
 
-function HowSelfHelpsAll() {
-  const rows: { name: string; icon: string; text: string }[] = [
-    { name: "Self Reflection", icon: "reflection", text: "A private place to capture how training, coaching and competition make you feel, in a few taps." },
-    { name: "Self Health", icon: "health", text: "Patterns over time, so problems are noticed early. No calorie counting and no weight tracking." },
-    { name: "Self Disclosure", icon: "disclosure", text: "Record concerns in your own words and choose if and when to share them with your club or governing body." },
-    { name: "Self Community", icon: "community", text: "Connect with others who understand, with Self ambassadors keeping conversations safe." },
-    { name: "Self Service", icon: "service", text: "Find qualified specialists, from eating disorder support to career transition." },
-  ];
-  return (
-    <section className="deck-x deck-y bg-deck-gradient text-white">
-      <div className="mx-auto max-w-[1312px]">
-        <h2 className="text-[22px] font-medium md:text-[28px]">How Self helps athletes</h2>
-        <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
-          {rows.map((r) => (
-            <li key={r.name}>
-              <Icon name={r.icon} className="h-10 w-10" />
-              <h3 className="mt-4 text-[19px] font-medium">{r.name}</h3>
-              <p className="mt-2 text-[16px] font-light leading-relaxed text-white/95">{r.text}</p>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-12 max-w-3xl text-[18px] font-light">
-          For organisations, EnSuite turns anonymous, combined insight into a clear picture of culture and welfare, so clubs and governing bodies can act early.
-        </p>
-      </div>
-    </section>
-  );
-}
-
-export function SportPage() {
-  const { slug } = useParams();
-  const sport = SPORTS.find((s) => s.slug === slug);
-  if (!sport) return <NotFoundPage />;
-  const byTheme = (id: ThemeId) => sport.selfHelps.find((h) => h.theme === id);
+function IndustryDetail({ ind, slug }: { ind: Industry; slug?: string }) {
+  const page = ind.pages.find((s) => s.slug === slug);
+  if (!page) return <NotFoundPage />;
+  const byTheme = (id: string) => page.selfHelps.find((h) => h.theme === id);
   return (
     <>
-      <Breadcrumb sport={sport.name} />
-      <PageHero label="Organisations · Sport" title={`Self for ${sport.name.toLowerCase()}`}>
-        <p className="font-medium">{sport.strap}</p>
-        <p className="mt-4">{sport.intro}</p>
+      <Breadcrumb ind={ind} page={page.name} />
+      <PageHero label={`Organisations · ${ind.name}`} title={ind.pageTitle(page.name)}>
+        <p className="font-medium">{page.strap}</p>
+        <p className="mt-4">{page.intro}</p>
       </PageHero>
       <nav aria-label="On this page" className="deck-x sticky top-16 z-30 border-b border-grey-light bg-white/95 backdrop-blur">
         <ul className="mx-auto flex max-w-[1312px] gap-6 overflow-x-auto py-3">
-          {sport.findings.map((f) => {
-            const t = themeOf(f.theme);
+          {page.findings.map((f) => {
+            const t = themeOf(ind, f.theme);
             return (
               <li key={f.theme} className="shrink-0">
                 <a href={`#${f.theme}`} className="flex min-h-[44px] items-center gap-2 text-[15px] font-medium text-brand-ink">
@@ -207,8 +197,8 @@ export function SportPage() {
           })}
         </ul>
       </nav>
-      {sport.findings.map((f: Finding, i) => {
-        const t = themeOf(f.theme);
+      {page.findings.map((f, i) => {
+        const t = themeOf(ind, f.theme);
         const help = byTheme(f.theme);
         return (
           <section key={f.theme} id={f.theme} className={`deck-x deck-y scroll-mt-32 ${i % 2 ? "bg-grey-light" : "bg-white"}`} aria-labelledby={`${f.theme}-title`}>
@@ -236,19 +226,19 @@ export function SportPage() {
       })}
       <section className="deck-x deck-y bg-white">
         <div className="mx-auto max-w-[1312px]">
-          <h2 className="text-[22px] font-medium md:text-[28px]">For clubs and governing bodies</h2>
-          <p className="mt-4 max-w-3xl text-[18px] font-light leading-relaxed">{sport.forOrganisations}</p>
+          <h2 className="text-[22px] font-medium md:text-[28px]">{ind.orgTitle}</h2>
+          <p className="mt-4 max-w-3xl text-[18px] font-light leading-relaxed">{page.forOrganisations}</p>
           <Link to="/organisations" className="mt-6 inline-flex min-h-[48px] items-center gap-2 text-lg font-medium text-brand-ink hover:underline">
             About EnSuite <Chevron />
           </Link>
         </div>
       </section>
-      <TalkToUs sport={sport.name} />
-      <Band title="Other sports">
-        <SportCards exclude={sport.slug} />
+      <TalkToUs ind={ind} name={page.name} />
+      <Band title={ind.otherTitle}>
+        <PageCards ind={ind} exclude={page.slug} />
       </Band>
-      {sport.ambassadors && <AmbassadorsBand sport={sport.name} data={sport.ambassadors} />}
-      <HelpNow extra={sport.extraHelp} />
+      {page.ambassadors && <AmbassadorsBand name={page.name} data={page.ambassadors} />}
+      <HelpNow ind={ind} extra={page.extraHelp} />
     </>
   );
 }
@@ -271,10 +261,10 @@ function Profile({ a, role, large = false }: { a: Ambassador; role: string; larg
   );
 }
 
-function AmbassadorsBand({ sport, data }: { sport: string; data: Ambassadors }) {
+function AmbassadorsBand({ name, data }: { name: string; data: Ambassadors }) {
   return (
     <Gate pending={data.pending}>
-      <Band id="ambassadors" title={`${sport} ambassadors`} intro={data.intro}>
+      <Band id="ambassadors" title={`${name} ambassadors`} intro={data.intro}>
         <div className="mt-12 flex flex-col items-center text-center">
           <div className="flex max-w-sm flex-col items-center">
             <Profile a={data.chair} role="Chair Ambassador" large />
@@ -290,7 +280,7 @@ function AmbassadorsBand({ sport, data }: { sport: string; data: Ambassadors }) 
         </ul>
         <p className="mt-14 text-[16px] font-light text-grey-text">
           Interested in becoming a Self ambassador?{" "}
-          <a className="link" href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(`${sport} ambassador`)}`}>
+          <a className="link" href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(`${name} ambassador`)}`}>
             Email {CONTACT.email}
           </a>
         </p>
@@ -299,18 +289,33 @@ function AmbassadorsBand({ sport, data }: { sport: string; data: Ambassadors }) 
   );
 }
 
-/** Teaser used on the Organisations page. */
+export function IndustryHubPage({ id }: { id: keyof typeof INDUSTRIES }) {
+  return <IndustryHub ind={INDUSTRIES[id]} />;
+}
+
+export function IndustryDetailPage({ id }: { id: keyof typeof INDUSTRIES }) {
+  const { slug } = useParams();
+  return <IndustryDetail ind={INDUSTRIES[id]} slug={slug} />;
+}
+
+/** Industries panel on the Organisations page. */
 export function IndustriesBand() {
   return (
     <Band id="industries" title="Industries">
-      <p className="mt-4 max-w-2xl text-[18px] font-light">How Self helps people in specific sectors, starting with sport.</p>
-      <Link to="/organisations/sport" className="mt-8 flex max-w-xl items-center justify-between rounded-2xl bg-deck-gradient p-7 text-white hover:shadow-lg">
-        <span>
-          <span className="block text-[26px] font-medium">Sport</span>
-          <span className="mt-1 block text-[16px] font-light">Football · Swimming · Gymnastics · Cycling</span>
-        </span>
-        <Chevron className="h-6 w-4" />
-      </Link>
+      <p className="mt-4 max-w-2xl text-[18px] font-light">How Self helps people in specific sectors.</p>
+      <ul className="mt-8 grid max-w-4xl gap-5 md:grid-cols-2">
+        {Object.values(INDUSTRIES).map((ind) => (
+          <li key={ind.path}>
+            <Link to={ind.path} className="flex h-full items-center justify-between rounded-2xl bg-deck-gradient p-7 text-white hover:shadow-lg">
+              <span>
+                <span className="block text-[26px] font-medium">{ind.name}</span>
+                <span className="mt-1 block text-[16px] font-light">{ind.summary}</span>
+              </span>
+              <Chevron className="h-6 w-4 shrink-0" />
+            </Link>
+          </li>
+        ))}
+      </ul>
     </Band>
   );
 }

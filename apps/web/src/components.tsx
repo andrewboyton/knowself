@@ -159,6 +159,7 @@ function Footer() {
             ["/privacy-and-data", "Privacy & data"],
             ["/organisations", "For organisations"],
             ["/organisations/sport", "Sport"],
+            ["/organisations/defence-and-security", "Defence & Security"],
             ["/roadmap", "Roadmap"],
             ["/news", "News"],
             ["/investors", "Investors"],

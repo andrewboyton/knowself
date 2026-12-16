@@ -1,6 +1,6 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Layout } from "./components";
-import { SportHubPage, SportPage } from "./sportPages";
+import { IndustryDetailPage, IndustryHubPage } from "./industryPages";
 import {
   AboutPage,
   ContactPage,
@@ -28,8 +28,10 @@ export function App() {
           <Route path="/how-it-works" element={<HowItWorksPage />} />
           <Route path="/who-its-for" element={<WhoItsForPage />} />
           <Route path="/organisations" element={<OrganisationsPage />} />
-          <Route path="/organisations/sport" element={<SportHubPage />} />
-          <Route path="/organisations/sport/:slug" element={<SportPage />} />
+          <Route path="/organisations/sport" element={<IndustryHubPage id="sport" />} />
+          <Route path="/organisations/sport/:slug" element={<IndustryDetailPage id="sport" />} />
+          <Route path="/organisations/defence-and-security" element={<IndustryHubPage id="defence" />} />
+          <Route path="/organisations/defence-and-security/:slug" element={<IndustryDetailPage id="defence" />} />
           <Route path="/privacy-and-data" element={<PrivacyDataPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/news" element={<NewsPage />} />

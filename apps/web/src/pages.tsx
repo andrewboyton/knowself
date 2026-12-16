@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Band, Chevron, Gate, Icon, PageHero, Phone, APP_URL } from "./components";
 import { RegisterInterest } from "./RegisterInterest";
-import { IndustriesBand } from "./sportPages";
+import { IndustriesBand } from "./industryPages";
 import {
   Audience,
   Benefits,
