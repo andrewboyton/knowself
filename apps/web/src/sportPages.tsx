@@ -1,8 +1,8 @@
 import { Link, useParams } from "react-router-dom";
-import { Band, Chevron, Icon, PageHero } from "./components";
+import { Band, Chevron, Gate, Icon, PageHero } from "./components";
 import { NotFoundPage } from "./pages";
 import { CONTACT } from "./content";
-import { HELP_NOW, SPORT_HUB, SPORTS, THEMES, type Finding, type Source, type ThemeId } from "./sport";
+import { HELP_NOW, SPORT_HUB, SPORTS, THEMES, type Ambassador, type Ambassadors, type Finding, type Source, type ThemeId } from "./sport";
 
 const themeOf = (id: ThemeId) => THEMES.find((t) => t.id === id)!;
 
@@ -247,8 +247,49 @@ export function SportPage() {
       <Band title="Other sports">
         <SportCards exclude={sport.slug} />
       </Band>
+      {sport.ambassadors && <AmbassadorsBand sport={sport.name} data={sport.ambassadors} />}
       <HelpNow extra={sport.extraHelp} />
     </>
+  );
+}
+
+/* Same profile style as The Core Team on the About page. */
+function Profile({ a, role, large = false }: { a: Ambassador; role: string; large?: boolean }) {
+  const size = large ? "h-44 w-44" : "h-36 w-36";
+  return (
+    <>
+      {a.photo ? (
+        <img src={a.photo} alt={`${a.name}, black and white portrait`} width={640} height={640} className={`${size} rounded-full object-cover`} loading="lazy" />
+      ) : (
+        <div className={`${size} rounded-full bg-grey-light`} aria-hidden="true" />
+      )}
+      <p className="mt-5 text-[15px] font-medium text-brand-ink">{role}</p>
+      <p className={`${large ? "text-[20px]" : "text-[18px]"} font-medium`}>{a.name}</p>
+      <p className="mt-3 text-[15px] font-light">{a.title}</p>
+      <p className="mt-3 text-[14px] font-light leading-relaxed text-grey-text">{a.description}</p>
+    </>
+  );
+}
+
+function AmbassadorsBand({ sport, data }: { sport: string; data: Ambassadors }) {
+  return (
+    <Gate pending={data.pending}>
+      <Band id="ambassadors" title={`${sport} ambassadors`} intro={data.intro}>
+        <div className="mt-12 flex flex-col items-center text-center">
+          <div className="flex max-w-sm flex-col items-center">
+            <Profile a={data.chair} role="Chair Ambassador" large />
+          </div>
+          <span className="mt-10 h-10 w-px border-l border-dashed border-brand/60" aria-hidden="true" />
+        </div>
+        <ul className="grid gap-12 border-t border-dashed border-brand/60 pt-12 sm:grid-cols-2 lg:grid-cols-4">
+          {data.members.map((m) => (
+            <li key={m.name} className="flex flex-col items-center text-center lg:items-start lg:text-left">
+              <Profile a={m} role="Ambassador" />
+            </li>
+          ))}
+        </ul>
+      </Band>
+    </Gate>
   );
 }
 

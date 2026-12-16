@@ -32,7 +32,23 @@ export type SportPage = {
   selfHelps: { theme: ThemeId; text: string }[];
   forOrganisations: string;
   extraHelp?: { name: string; detail: string }[];
+  ambassadors?: Ambassadors;
 };
+
+export type Ambassador = { name: string; title: string; description: string; photo?: string };
+export type Ambassadors = {
+  intro: string;
+  chair: Ambassador;
+  members: Ambassador[];
+  /** Hidden on the live site while set. Remove once real, consenting ambassadors are filled in. */
+  pending?: string;
+};
+
+const slot = (n: number): Ambassador => ({
+  name: `Ambassador ${n}`,
+  title: "Title and club or organisation",
+  description: "A short description of their background in football and why they support Self.",
+});
 
 const S = {
   sheldonITV: { label: "ITV News: Sheldon Review findings (2021)", url: "https://itv.com/news/2021-03-17/fa-should-have-done-more-to-keep-children-safe-from-sexual-abuse-review-finds" },
@@ -152,6 +168,16 @@ export const SPORTS: SportPage[] = [
       { theme: "gambling", text: "Self Reflection and Self Health help players notice their own patterns, such as betting more after a defeat, a dropped place or an injury, before habits become harmful. Self Service connects players with specialist gambling support, and Self Community offers support from people who understand the pressures of the game, from the academy to the dressing room." },
       { theme: "career", text: "Self supports life after football: the Return app for coming back after time away, and applets on our roadmap such as My Career, My Purpose and My Loss for building an identity beyond the game." },
     ],
+    ambassadors: {
+      intro: "Our football ambassadors bring lived experience of the game, from the academy to the boardroom. They help keep Self Community safe and make sure Self works for players.",
+      chair: {
+        name: "Chair Ambassador",
+        title: "Title and club or organisation",
+        description: "A short description of their background in football, and their role leading the ambassador group.",
+      },
+      members: [1, 2, 3, 4, 5, 6, 7, 8].map(slot),
+      pending: "Placeholder profiles: add each ambassador's name, title, description and photo, with their agreement to be listed.",
+    },
     extraHelp: [{ name: "National Gambling Helpline", detail: "0808 8020 133, free, 24 hours a day (GamCare)." }],
     forOrganisations:
       "Clubs, academies, leagues and player associations can use EnSuite to understand their culture through anonymous, combined insight from the people inside it, and to give players a safe route to speak up that is independent of the coaching team.",
