@@ -324,12 +324,12 @@ export const TEAM: { role: string; name: string; title: string; photo?: string; 
     ],
   },
   {
-    role: "Design",
-    name: "Chris Emmett",
-    title: "Product design and user experience - UX / UI",
-    photo: "/team-chris-emmett.jpg",
+    role: "Collaborator",
+    name: "Inge Kuppen",
+    title: "Technology, privacy and trust",
     bio: [
-      "Chris creates compelling product and brand experiences through a user focused design approach that has been cultivated over more than 16+ years working with leading agencies, in-house teams and clients.",
+      "Inge brings a deep understanding of how organisations manage information and how technology shapes everyday life, built on experience across solution technology, engineering data and information management. As a woman in tech, she has seen first-hand how rigid processes and overlooked voices can leave people feeling unheard or undervalued.",
+      "Inge believes trust begins with personal control over privacy, and that technology should always serve people rather than drain or silence them. She is helping shape Know Self as a trusted space for every phase of life, where people, especially women and girls, can understand themselves, make healthy decisions and speak up safely, on their own terms.",
     ],
   },
 ];
