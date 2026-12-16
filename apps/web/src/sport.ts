@@ -44,10 +44,10 @@ export type Ambassadors = {
   pending?: string;
 };
 
-const slot = (n: number): Ambassador => ({
-  name: `Ambassador ${n}`,
-  title: "Title and club or organisation",
-  description: "A short description of their background in football and why they support Self.",
+const slot = (): Ambassador => ({
+  name: "To be announced",
+  title: "Football ambassador",
+  description: "Someone with lived experience of the game, from the academy, the pitch, the dressing room or the boardroom.",
 });
 
 const S = {
@@ -170,13 +170,13 @@ export const SPORTS: SportPage[] = [
     ],
     ambassadors: {
       intro: "Our football ambassadors bring lived experience of the game, from the academy to the boardroom. They help keep Self Community safe and make sure Self works for players.",
+      // Replace each "To be announced" profile with a real, consenting ambassador: name, title, description, photo.
       chair: {
-        name: "Chair Ambassador",
-        title: "Title and club or organisation",
-        description: "A short description of their background in football, and their role leading the ambassador group.",
+        name: "To be announced",
+        title: "Chair of the football ambassadors",
+        description: "Leads our football ambassadors and makes sure players' voices shape how Self works in the game.",
       },
       members: [1, 2, 3, 4, 5, 6, 7, 8].map(slot),
-      pending: "Placeholder profiles: add each ambassador's name, title, description and photo, with their agreement to be listed.",
     },
     extraHelp: [{ name: "National Gambling Helpline", detail: "0808 8020 133, free, 24 hours a day (GamCare)." }],
     forOrganisations:
