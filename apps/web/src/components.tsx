@@ -158,6 +158,7 @@ function Footer() {
             ["/how-it-works", "How it works"],
             ["/privacy-and-data", "Privacy & data"],
             ["/organisations", "For organisations"],
+            ["/organisations/sport", "Sport"],
             ["/roadmap", "Roadmap"],
             ["/news", "News"],
             ["/investors", "Investors"],

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Band, Chevron, Gate, Icon, PageHero, Phone, APP_URL } from "./components";
 import { RegisterInterest } from "./RegisterInterest";
+import { IndustriesBand } from "./sportPages";
 import {
   Audience,
   Benefits,
@@ -173,6 +174,7 @@ export function OrganisationsPage() {
         </div>
       </Band>
       <OrgProgramme />
+      <IndustriesBand />
       <Usps />
       <Feedback />
       <Band tone="grey" title="Talk to us">
